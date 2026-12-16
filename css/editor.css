@@ -1,0 +1,4 @@
+/* Editor styles para o Gutenberg */
+body { font-family: 'Inter', sans-serif; color: #e0e6ff; background: #05082b; }
+.editor-styles-wrapper { background: #05082b; color: #e0e6ff; }
+.editor-styles-wrapper h1, .editor-styles-wrapper h2, .editor-styles-wrapper h3 { font-family: 'Rajdhani', sans-serif; }

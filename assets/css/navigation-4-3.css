@@ -1,0 +1,5 @@
+/* Cidade dos Sims 4.3 — navegação: overflow fix.
+ * As regras de layout/grid/flex foram movidas para menu-5-1-4.css.
+ * Mantém apenas overflow:visible (dropdowns) e focus-visible (a11y). */
+.cds-header,.cds-header .cds-container,.cds-header-inner{overflow:visible}
+.cds-nav-primary a:focus-visible,.cds-menu-toggle:focus-visible,.cds-nav-chevron:focus-visible{outline:2px solid var(--cds-color-accent,#00ddec);outline-offset:3px}

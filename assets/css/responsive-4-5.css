@@ -1,0 +1,65 @@
+/* Cidade dos Sims 4.5 — refinamento responsivo incremental.
+   Mantém as opções de cor, grade, banners e tipografia existentes. */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { min-width: 0; }
+.cds-site-wrapper, .cds-content-area, .cds-main, .cds-container { min-width: 0; }
+.cds-container { box-sizing: border-box; width: 100%; }
+.cds-content-area > *, .cds-main > *, .cds-post-card, .cds-single-content { min-width: 0; }
+.cds-single-content img, .cds-main img, .cds-main video,
+.cds-single-content iframe, .cds-main iframe { max-width: 100%; }
+.cds-single-content img { height: auto; }
+.cds-single-content iframe { max-inline-size: 100%; }
+.cds-single-content pre, .cds-main pre, .cds-single-content table {
+  max-width: 100%; overflow-x: auto;
+}
+.cds-main :is(h1,h2,h3,h4), .cds-post-card-title { overflow-wrap: break-word; }
+.cds45-live-editor {
+  position: fixed; right: max(18px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom)); z-index: 99990;
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  max-width: calc(100vw - 32px); min-height: 46px; padding: 11px 17px;
+  box-sizing: border-box; border-radius: 999px; border: 1px solid rgba(255,255,255,.25);
+  color: #fff !important; background: #143d9d; box-shadow: 0 5px 22px rgba(0,0,0,.24);
+  text-decoration: none !important; font: 600 13px/1.25 system-ui,-apple-system,sans-serif;
+  white-space: nowrap;
+}
+.cds45-live-editor:hover, .cds45-live-editor:focus-visible { background: #2054bf; color: #fff; }
+.cds45-live-editor:focus-visible { outline: 3px solid #00d9f6; outline-offset: 3px; }
+@media (min-width: 768px) and (max-width: 1100px) {
+  .cds-container { padding-inline: clamp(20px, 3vw, 32px); }
+  .cds-header-inner { gap: clamp(8px, 1.5vw, 18px); min-width: 0; }
+  .cds-logo { min-width: 0; flex-shrink: 1; }
+  .cds-logo img { max-width: min(38vw, 240px); height: auto; }
+  .cds-header-end { min-width: 0; gap: 8px; }
+  .cds-posts-grid { gap: clamp(16px, 2.2vw, 24px); }
+  .cds-post-card-thumb img { width: 100%; object-fit: cover; }
+  .cds-content-area { gap: clamp(20px,3vw,30px); }
+  #cds-banner-hero { max-width: 100%; }
+}
+@media (max-width: 767px) {
+  .cds-container { width: 100%; max-width: 100%; padding-inline: 16px; }
+  .cds-header-inner { min-width: 0; gap: 8px; }
+  .cds-logo { min-width: 0; flex: 1 1 auto; }
+  .cds-logo img { max-width: min(54vw, 210px); height: auto; }
+  .cds-header-end { flex: 0 0 auto; gap: 4px; }
+  .cds-menu-toggle, #cds-search-open { min-width: 44px; min-height: 44px; }
+  .cds-content-area, .cds-main { min-width: 0; }
+  .cds-posts-grid { grid-template-columns: minmax(0,1fr); gap: 18px; }
+  .cds-post-card { width: 100%; max-width: 100%; }
+  .cds-post-card-thumb { width: 100%; }
+  .cds-post-card-thumb img { max-width: 100%; object-fit: cover; }
+  .cds-post-card-title { line-height: 1.34; }
+  .cds-single-content { overflow-wrap: break-word; }
+  .cds-single-content :is(p,li) { line-height: 1.72; }
+  .cds-single-content :is(figure, blockquote) { max-width: 100%; }
+  #cds-banner-hero { max-width: 100%; }
+  .cds45-live-editor { right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); }
+}
+@media (max-width: 380px) {
+  .cds-header-end { gap: 2px; }
+  .cds-logo img { max-width: min(46vw, 175px); }
+  .cds45-live-editor { padding-inline: 12px; font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cds45-live-editor { transition: none; }
+}

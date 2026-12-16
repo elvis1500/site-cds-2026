@@ -1,0 +1,761 @@
+/* ==========================================================================
+   5.2.1 — Visual "Creator": painel de criadores claro e divertido.
+   Referência de linguagem: fundo creme, cabeçalho preto com filete verde,
+   cartões brancos com contorno preto grosso e sombra "dura" deslocada,
+   verde vivo como cor de ação, selos pretos em pílula, títulos pesados.
+   Sem logos, mascotes ou marcas de terceiros.
+   Ligado em Personalizar → Visual do tema → "Creator".
+   Tudo escopado em body.cds-skin-creator. Reserva Ink NÃO é tocada.
+   ========================================================================== */
+
+body.cds-skin-creator {
+  /* 5.2.2: escuro por padrão; o claro fica em body.cds-skin-light */
+  --cr-bg: #0a0203;
+  --cr-card: #161012;
+  --cr-surface: #161012;
+  --cr-fg: #f6f1f1;
+  --cr-edge: #3a3032;
+  --cr-hard: #00d23f;
+  --cr-ink: #0b0506;
+  --cr-text: #e9e2e2;
+  --cr-muted: #a69c9d;
+  --cr-line: #0b0506;
+  --cr-soft: #2a2224;
+  --cr-green: #00d23f;
+  --cr-green-dark: #007a24;
+  --cr-head: #0a0203;
+  --cr-radius: 18px;
+  --cr-radius-sm: 12px;
+  --cr-shadow: 4px 4px 0 var(--cr-hard);
+  --cr-shadow-hover: 6px 6px 0 var(--cr-hard);
+  --cr-font-display: "Rubik", "Arial Black", system-ui, sans-serif;
+  --cr-font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --cds-color-text: var(--cr-text);
+  --cds-color-text-muted: var(--cr-muted);
+  --cds-color-border: var(--cr-line);
+  --cds-color-primary: var(--cr-green-dark);
+  --cds-bg: var(--cr-bg);
+  --cds-surface: var(--cr-card);
+  --cds-surface-hover: #fff;
+  --cds-border: var(--cr-line);
+  --cds-text: var(--cr-text);
+  --cds-text-muted: var(--cr-muted);
+  --cds-primary: var(--cr-green-dark);
+
+  color: var(--cr-text) !important;
+  font-family: var(--cr-font-body) !important;
+}
+html body.cds-skin-creator,
+html:not([data-theme="light"]) body.cds-skin-creator,
+html:not([data-theme="light"]) body.cds-skin-creator.home,
+html[data-theme="light"] body.cds-skin-creator { background: var(--cr-bg) !important; }
+body.cds-skin-creator .cds-site-wrapper,
+body.cds-skin-creator .cds-content-area,
+body.cds-skin-creator .cds-main { background: transparent !important; }
+body.cds-skin-creator ::selection { background: var(--cr-green); color: var(--cr-ink); }
+
+/* Títulos pesados em todo o site */
+body.cds-skin-creator h1, body.cds-skin-creator h2, body.cds-skin-creator h3,
+body.cds-skin-creator .cds-section-title, body.cds-skin-creator .cds-single-title,
+body.cds-skin-creator .cds-post-card-title, body.cds-skin-creator .cds-feat-title,
+body.cds-skin-creator .cds-banner-title, body.cds-skin-creator .cds-hero-title {
+  font-family: var(--cr-font-display) !important;
+  font-weight: 800 !important;
+  letter-spacing: -.03em !important;
+}
+
+/* ── Topbar e cabeçalho: preto com filete verde ────────────────────── */
+body.cds-skin-creator .cds-topbar {
+  background: var(--cr-ink) !important;
+  color: #d8d2d2 !important;
+  border-bottom: 1px solid rgba(255,255,255,.08) !important;
+}
+body.cds-skin-creator .cds-topbar-label { background: transparent !important; color: var(--cr-green) !important; font-weight: 800; letter-spacing: .1em; }
+body.cds-skin-creator .cds-header {
+  background: var(--cr-head) !important;
+  border-bottom: 4px solid var(--cr-green) !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+body.cds-skin-creator .cds-logo-text,
+body.cds-skin-creator .cds-logo a {
+  color: #fff !important; -webkit-text-fill-color: #fff;
+  background: none !important; text-shadow: none !important;
+  font-family: var(--cr-font-display) !important; font-weight: 800 !important; letter-spacing: -.03em;
+}
+body.cds-skin-creator .cds-nav-primary a,
+body.cds-skin-creator .cds-nav-primary li > a {
+  background: transparent !important; border: 0 !important; box-shadow: none !important;
+  color: #fff !important; font-weight: 800 !important; font-family: var(--cr-font-display) !important;
+  letter-spacing: -.01em;
+}
+body.cds-skin-creator .cds-nav-primary li,
+body.cds-skin-creator .cds-nav-primary > ul > li { background: transparent !important; border: 0 !important; box-shadow: none !important; }
+body.cds-skin-creator .cds-nav-primary a:hover,
+body.cds-skin-creator .cds-nav-primary .current-menu-item > a,
+body.cds-skin-creator .cds-nav-primary .current-menu-ancestor > a { color: var(--cr-green) !important; background: transparent !important; }
+body.cds-skin-creator .cds-nav-primary .sub-menu {
+  background: var(--cr-surface) !important; border: 2px solid var(--cr-edge) !important; border-radius: var(--cr-radius-sm) !important; box-shadow: var(--cr-shadow) !important;
+}
+body.cds-skin-creator .cds-nav-primary .sub-menu a { color: var(--cr-fg) !important; }
+body.cds-skin-creator .cds-nav-primary .sub-menu a:hover { color: var(--cr-green-dark) !important; }
+/* Botões do cabeçalho: pílulas contornadas brancas */
+body.cds-skin-creator .cds-menu-toggle,
+body.cds-skin-creator .cds-header-search,
+body.cds-skin-creator .cds-theme-toggle {
+  background: transparent !important; color: #fff !important;
+  border: 2px solid rgba(255,255,255,.85) !important; border-radius: 999px !important; box-shadow: none !important;
+}
+/* O visual é claro: o botão de tema escuro/claro não faz sentido aqui */
+body.cds-skin-creator .cds-theme-toggle { display: none !important; }
+body.cds-skin-creator .cds-header-cta {
+  background: transparent !important; color: #fff !important;
+  border: 2px solid #fff !important; border-radius: 999px !important; font-weight: 800 !important; box-shadow: none !important;
+}
+
+/* ── Cartões: branco, contorno preto, sombra dura ──────────────────── */
+body.cds-skin-creator .cds-post-card,
+body.cds-skin-creator .cds35-card,
+body.cds-skin-creator .cds-sidebar .widget,
+body.cds-skin-creator .cds-toc-wrap,
+body.cds-skin-creator .cds-author-box,
+body.cds-skin-creator .cds-related,
+body.cds-skin-creator .cds-footer-highlight {
+  background: var(--cr-surface) !important;
+  border: 2px solid var(--cr-edge) !important;
+  border-radius: var(--cr-radius) !important;
+  box-shadow: var(--cr-shadow) !important;
+  color: var(--cr-text) !important;
+}
+body.cds-skin-creator .cds-post-card,
+body.cds-skin-creator .cds35-card { overflow: hidden; transition: transform .15s ease, box-shadow .15s ease; }
+body.cds-skin-creator .cds-post-card:hover,
+body.cds-skin-creator .cds35-card:hover { transform: translate(-2px, -2px); box-shadow: var(--cr-shadow-hover) !important; }
+body.cds-skin-creator .cds-post-card-thumb { border-bottom: 2px solid var(--cr-edge) !important; }
+body.cds-skin-creator .cds-post-card-body,
+body.cds-skin-creator .cds-feat-body { background: var(--cr-surface) !important; }
+body.cds-skin-creator .cds-post-card-title,
+body.cds-skin-creator .cds-post-card-title a,
+body.cds-skin-creator .cds-feat-title,
+body.cds-skin-creator .cds-feat-title a { color: var(--cr-fg) !important; }
+body.cds-skin-creator .cds-post-card-title a:hover,
+body.cds-skin-creator .cds-feat-title a:hover { color: var(--cr-green-dark) !important; }
+body.cds-skin-creator .cds-post-card-meta,
+body.cds-skin-creator .cds-post-card-meta a,
+body.cds-skin-creator .cds-feat-meta,
+body.cds-skin-creator .cds-feat-meta a,
+body.cds-skin-creator .cds32-post-excerpt,
+body.cds-skin-creator .cds-feat-excerpt { color: var(--cr-muted) !important; }
+
+/* Destaque grande da home: um cartão só, com borda e sombra */
+body.cds-skin-creator .cds-post-featured {
+  background: var(--cr-surface) !important; border: 2px solid var(--cr-edge) !important;
+  border-radius: var(--cr-radius) !important; box-shadow: var(--cr-shadow) !important; overflow: hidden;
+}
+
+/* Selos: categoria = pílula preta com texto verde; rótulo = verde com texto preto */
+body.cds-skin-creator .cds-cat-badge,
+body.cds-skin-creator .cds-feat-cat-badge,
+body.cds-skin-creator .cds-hero-cat,
+body.cds-skin-creator .cds-banner-cat {
+  background: var(--cr-ink) !important; color: var(--cr-green) !important;
+  border: 0 !important; border-radius: 999px !important;
+  font-family: var(--cr-font-display) !important; font-weight: 800 !important;
+  font-size: 11px !important; letter-spacing: .06em; text-transform: uppercase;
+  -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none !important;
+}
+body.cds-skin-creator .cds-feat-label {
+  background: var(--cr-green) !important; color: var(--cr-fg) !important;
+  border: 0 !important; border-radius: 999px !important; font-weight: 800 !important;
+  font-size: 11px !important; letter-spacing: .06em; text-transform: uppercase; padding: 4px 10px !important;
+}
+body.cds-skin-creator .cds-feat-label::before { display: none !important; }
+body.cds-skin-creator .cds-tag {
+  background: var(--cr-surface) !important; color: var(--cr-fg) !important;
+  border: 2px solid var(--cr-edge) !important; border-radius: 999px !important; font-weight: 700;
+}
+body.cds-skin-creator .cds-tag:hover { background: var(--cr-green) !important; }
+
+/* ── Títulos de seção: "◆ Comunicados" ─────────────────────────────── */
+body.cds-skin-creator .cds-section-head { border: 0 !important; padding: 0 !important; margin-bottom: 16px !important; }
+body.cds-skin-creator .cds-section-title {
+  display: inline-flex !important; align-items: center; gap: 10px;
+  color: var(--cr-fg) !important; background: none !important; padding: 0 !important; border: 0 !important;
+  font-size: clamp(1.4rem, 1.15rem + 1vw, 2rem) !important; text-transform: none !important;
+}
+body.cds-skin-creator .cds-section-title::after { display: none !important; }
+body.cds-skin-creator .cds-section-title::before {
+  content: "" !important; display: inline-block !important; position: static !important;
+  width: 12px !important; height: 20px !important; background: var(--cr-green) !important;
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); border: 0 !important; transform: none !important;
+}
+
+/* ── Banner da home: cartão grande com borda e sombra ──────────────── */
+body.cds-skin-creator .cds-banner,
+body.cds-skin-creator .cds-hero,
+body.cds-skin-creator .cds-banner-track {
+  border-radius: 24px !important;
+}
+body.cds-skin-creator .cds-banner {
+  border: 2px solid var(--cr-edge) !important; box-shadow: 6px 6px 0 var(--cr-hard) !important; overflow: hidden;
+}
+body.cds-skin-creator .cds-banner-overlay {
+  background: linear-gradient(180deg, rgba(0,0,0,0) 35%, rgba(0,0,0,.55) 70%, rgba(0,0,0,.85) 100%) !important;
+}
+body.cds-skin-creator .cds-banner-title { color: #fff !important; }
+body.cds-skin-creator .cds-banner-nav {
+  background: var(--cr-surface) !important; color: var(--cr-fg) !important; border: 2px solid var(--cr-edge) !important; box-shadow: 2px 2px 0 var(--cr-hard) !important;
+}
+
+/* ── Barra lateral: painéis com rótulo forte ──────────────────────── */
+body.cds-skin-creator .cds-sidebar .widget:not(:has(.cds-reserva)):not(:has(.cds-dw-root)) { padding: var(--cds-widget-pad, 18px) !important; }
+body.cds-skin-creator .cds-sidebar .widget:has(.cds-reserva),
+body.cds-skin-creator .cds-widgets-sections .widget:has(.cds-reserva),
+body.cds-skin-creator .cds-sidebar .widget:has(.cds-dw-root),
+body.cds-skin-creator .cds-widgets-sections .widget:has(.cds-dw-root) {
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+body.cds-skin-creator .cds-sidebar .widget-title,
+body.cds-skin-creator .cds-widgets-sections .widget-title,
+body.cds-skin-creator .cds-twitch-header h3 {
+  display: flex !important; align-items: center; gap: 9px;
+  color: var(--cr-fg) !important; background: none !important; border: 0 !important;
+  border-bottom: 1.5px solid var(--cr-soft) !important;
+  font-family: var(--cr-font-display) !important; font-weight: 800 !important;
+  font-size: var(--cds-widget-title-size, 1.15rem) !important; letter-spacing: -.02em; text-transform: none !important;
+  padding: 0 0 10px !important; margin: 0 0 14px !important;
+}
+body.cds-skin-creator .cds-sidebar .widget-title::after,
+body.cds-skin-creator .cds-widgets-sections .widget-title::after { display: none !important; }
+body.cds-skin-creator .cds-sidebar .widget-title::before,
+body.cds-skin-creator .cds-widgets-sections .widget-title::before {
+  content: "" !important; display: inline-block !important; position: static !important; flex: 0 0 auto;
+  width: 10px !important; height: 16px !important; background: var(--cds-widget-accent, var(--cr-green)) !important;
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%) !important; border: 0 !important; transform: none !important;
+}
+body.cds-skin-creator .widget-title .cds-widget-ico-wrap { display: none !important; }
+body.cds-skin-creator .cds-sidebar .widget,
+body.cds-skin-creator .cds-sidebar .widget p,
+body.cds-skin-creator .cds-sidebar .widget li { color: var(--cr-text) !important; }
+body.cds-skin-creator .cds-sidebar .widget a { color: var(--cr-fg) !important; font-weight: 600; }
+body.cds-skin-creator .cds-sidebar .widget a:hover { color: var(--cr-green-dark) !important; }
+body.cds-skin-creator .cds-sidebar .widget li { border-color: var(--cr-soft) !important; }
+
+/* Widget Transmissão */
+body.cds-skin-creator .cds-twitch-widget { background: transparent !important; border: 0 !important; color: var(--cr-text); }
+body.cds-skin-creator .cds-twitch-widget .cds-twitch-status { background: var(--cr-bg) !important; color: var(--cr-fg) !important; border: 2px solid var(--cr-edge) !important; }
+body.cds-skin-creator .cds-twitch-widget .cds-twitch-status.is-live { background: #ffe1e1 !important; }
+body.cds-skin-creator .cds-twitch-widget .cds-agenda-off-badge {
+  background: var(--cr-green) !important; border: 2px solid var(--cr-edge) !important; border-radius: var(--cr-radius-sm) !important;
+}
+body.cds-skin-creator .cds-twitch-widget .cds-agenda-off-badge h3,
+body.cds-skin-creator .cds-twitch-widget .cds-agenda-off-badge p { color: var(--cr-fg) !important; }
+body.cds-skin-creator .cds-agenda-card { background: var(--cr-bg) !important; border: 2px solid var(--cr-edge) !important; color: var(--cr-fg) !important; }
+
+/* ── Formulários e botões ──────────────────────────────────────────── */
+body.cds-skin-creator input[type="search"]:not(.search-field):not(.wp-block-search__input),
+body.cds-skin-creator input[type="text"],
+body.cds-skin-creator input[type="email"],
+body.cds-skin-creator textarea,
+body.cds-skin-creator select {
+  background: var(--cr-surface) !important; color: var(--cr-fg) !important;
+  border: 2px solid var(--cr-edge) !important; border-radius: var(--cr-radius-sm) !important; box-shadow: none !important;
+}
+body.cds-skin-creator input:not(.search-field):not(.wp-block-search__input):focus,
+body.cds-skin-creator textarea:focus { outline: 3px solid var(--cr-green) !important; outline-offset: 1px; }
+body.cds-skin-creator button[type="submit"]:not(.search-submit):not(.wp-block-search__button),
+body.cds-skin-creator .cds-load-more-btn,
+body.cds-skin-creator .cds-footer-hl-btn,
+body.cds-skin-creator .cds-read-more {
+  background: var(--cr-green) !important; color: var(--cr-ink) !important;
+  border: 2px solid var(--cr-edge) !important; border-radius: 999px !important;
+  font-family: var(--cr-font-display) !important; font-weight: 800 !important;
+  box-shadow: 3px 3px 0 var(--cr-hard) !important;
+}
+/* Busca unificada no visual Creator (inline, widget, overlay e 404 — v5.5.1) */
+body.cds-skin-creator .cds-search-form,
+body.cds-skin-creator .widget .wp-block-search__inside-wrapper {
+  background: var(--cr-surface) !important;
+  border: 2px solid var(--cr-edge) !important;
+  border-radius: 14px !important;
+  box-shadow: 3px 3px 0 var(--cr-hard) !important;
+}
+body.cds-skin-creator .cds-search-form:focus-within,
+body.cds-skin-creator .widget .wp-block-search__inside-wrapper:focus-within {
+  border-color: var(--cr-green) !important;
+  box-shadow: 3px 3px 0 var(--cr-green) !important;
+}
+body.cds-skin-creator .cds-search-form .search-field,
+body.cds-skin-creator .widget .wp-block-search__input {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  outline: none !important;
+  color: var(--cr-fg) !important;
+}
+body.cds-skin-creator .cds-search-form .search-field::placeholder,
+body.cds-skin-creator .widget .wp-block-search__input::placeholder {
+  color: var(--cr-muted) !important;
+}
+body.cds-skin-creator .cds-search-form .search-submit,
+body.cds-skin-creator .widget .wp-block-search__button {
+  background: var(--cr-green) !important;
+  color: var(--cr-ink) !important;
+  border: 0 !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+  font-family: var(--cr-font-display) !important;
+  font-weight: 800 !important;
+}
+body.cds-skin-creator .cds-load-more-btn:hover,
+body.cds-skin-creator .cds-footer-hl-btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--cr-hard) !important; }
+body.cds-skin-creator .cds-pagination a,
+body.cds-skin-creator .cds-pagination span {
+  background: var(--cr-surface) !important; color: var(--cr-fg) !important;
+  border: 2px solid var(--cr-edge) !important; border-radius: var(--cr-radius-sm) !important; box-shadow: 2px 2px 0 var(--cr-hard) !important;
+}
+body.cds-skin-creator .cds-pagination .current { background: var(--cr-green) !important; }
+
+/* ── Notícia única ─────────────────────────────────────────────────── */
+body.cds-skin-creator .cds-single-hero,
+body.cds-skin-creator .cds-hero-single { border-bottom: 4px solid var(--cr-edge) !important; }
+body.cds-skin-creator .cds-single-title { color: #fff !important; line-height: 1.04 !important; }
+body.cds-skin-creator .cds-single-meta,
+body.cds-skin-creator .cds-single-meta a { color: rgba(255,255,255,.9) !important; }
+body.cds-skin-creator article.post { color: var(--cr-text); }
+body.cds-skin-creator .cds-single-content,
+body.cds-skin-creator .cds-single-content p,
+body.cds-skin-creator .cds-single-content li { color: var(--cr-text) !important; }
+body.cds-skin-creator .cds-single-content h2,
+body.cds-skin-creator .cds-single-content h3,
+body.cds-skin-creator .cds-single-content h4 { color: var(--cr-fg) !important; }
+body.cds-skin-creator .cds-single-content h2::after { background: var(--cr-green) !important; }
+body.cds-skin-creator .cds-single-content a { color: var(--cr-green-dark) !important; font-weight: 700; text-decoration-thickness: 2px; }
+body.cds-skin-creator .cds-single-content ul li::marker { color: var(--cr-ink); }
+body.cds-skin-creator .cds-single-content blockquote {
+  background: var(--cr-surface) !important; color: var(--cr-fg) !important;
+  border: 2px solid var(--cr-edge) !important; border-left: 8px solid var(--cr-green) !important;
+  border-radius: var(--cr-radius-sm); box-shadow: var(--cr-shadow);
+}
+body.cds-skin-creator .cds-toc-wrap a,
+body.cds-skin-creator .cds-toc-title,
+body.cds-skin-creator .cds-author-box,
+body.cds-skin-creator .cds-author-box a { color: var(--cr-fg) !important; }
+/* Chips de categoria e botões de compartilhar */
+body.cds-skin-creator .cds-cat-nav a {
+  background: var(--cr-surface) !important; color: var(--cr-fg) !important;
+  border: 2px solid var(--cr-edge) !important; border-radius: 999px !important;
+  box-shadow: 2px 2px 0 var(--cr-hard) !important; font-weight: 800 !important;
+}
+body.cds-skin-creator .cds-cat-nav a:hover,
+body.cds-skin-creator .cds-cat-nav .is-active { background: var(--cr-green) !important; }
+body.cds-skin-creator .cds-share-bar { background: transparent !important; border: 0 !important; box-shadow: none !important; }
+body.cds-skin-creator .cds-share-bar a,
+body.cds-skin-creator .cds-share-bar button,
+body.cds-skin-creator .cds-share-btn {
+  background: var(--cr-surface) !important; color: var(--cr-fg) !important;
+  border: 2px solid var(--cr-edge) !important; border-radius: var(--cr-radius-sm) !important;
+  box-shadow: 2px 2px 0 var(--cr-hard) !important;
+}
+body.cds-skin-creator .cds-share-bar a:hover,
+body.cds-skin-creator .cds-share-btn:hover { background: var(--cr-green) !important; }
+body.cds-skin-creator .cds-breadcrumb a,
+body.cds-skin-creator .cds-breadcrumb { color: rgba(255,255,255,.9) !important; }
+
+/* Player "Ouvir notícia" v1.3.0: cartão único integrado no visual Creator */
+body.cds-skin-creator .cdsov .cdsov-card,
+body.cds-skin-creator .cds-ouvir-btn {
+  background: var(--cr-surface) !important; color: var(--cr-fg) !important;
+  border: 2px solid var(--cr-edge) !important; box-shadow: var(--cr-shadow) !important;
+}
+body.cds-skin-creator .cdsov .cdsov-btn {
+  background: transparent !important; color: var(--cr-fg) !important;
+  border: 0 !important; box-shadow: none !important;
+}
+body.cds-skin-creator .cdsov .cdsov-lbl { font-family: var(--cr-font-display); font-weight: 800; color: var(--cr-fg) !important; }
+body.cds-skin-creator .cdsov .cdsov-sub { color: var(--cr-muted) !important; }
+body.cds-skin-creator .cdsov .cdsov-ico { background: var(--cr-green) !important; color: var(--cr-ink) !important; box-shadow: none !important; }
+body.cds-skin-creator .cdsov .cdsov-eq i { background: var(--cr-green) !important; }
+body.cds-skin-creator .cdsov .cdsov-fill { background: var(--cr-green) !important; height: 3px; }
+body.cds-skin-creator .cdsov .cdsov-est {
+  background: var(--cr-green) !important; color: var(--cr-ink) !important;
+  border: 1.5px solid var(--cr-edge);
+}
+body.cds-skin-creator .cdsov .cdsov-panel {
+  border-top-color: var(--cr-soft) !important;
+  background: color-mix(in srgb, var(--cr-bg) 55%, var(--cr-surface)) !important;
+}
+body.cds-skin-creator .cdsov .cdsov-tl { --cdsov-bar: var(--cr-green); }
+body.cds-skin-creator .cdsov .cdsov-chip,
+body.cds-skin-creator .cdsov .cdsov-close,
+body.cds-skin-creator .cdsov .cdsov-badge {
+  background: var(--cr-surface) !important; color: var(--cr-fg) !important;
+  border: 1.5px solid var(--cr-edge) !important;
+}
+body.cds-skin-creator .cdsov .cdsov-chip:hover,
+body.cds-skin-creator .cdsov .cdsov-close:hover {
+  border-color: var(--cr-green) !important;
+}
+body.cds-skin-creator .cdsov .cdsov-seek::-webkit-slider-runnable-track {
+  background: linear-gradient(90deg, var(--cr-green) var(--p, 0%), color-mix(in srgb, var(--cr-fg) 20%, transparent) var(--p, 0%));
+}
+body.cds-skin-creator .cdsov .cdsov-seek::-webkit-slider-thumb {
+  background: var(--cr-surface); border-color: var(--cr-green);
+}
+body.cds-skin-creator .cdsov .cdsov-seek::-moz-range-track {
+  background: color-mix(in srgb, var(--cr-fg) 20%, transparent);
+}
+body.cds-skin-creator .cdsov .cdsov-seek::-moz-range-thumb {
+  background: var(--cr-surface); border-color: var(--cr-green);
+}
+
+/* ── Rodapé: preto, como o cabeçalho ──────────────────────────────── */
+body.cds-skin-creator .cds-footer {
+  background: var(--cr-head) !important; color: #cfc8c8 !important;
+  border-top: 4px solid var(--cr-green) !important;
+}
+body.cds-skin-creator .cds-footer a { color: #fff !important; }
+body.cds-skin-creator .cds-footer a:hover { color: var(--cr-green) !important; }
+body.cds-skin-creator .cds-footer-col-title { color: var(--cr-green) !important; font-family: var(--cr-font-display) !important; font-weight: 800 !important; }
+body.cds-skin-creator .cds-footer-highlight { background: var(--cr-green) !important; color: var(--cr-fg) !important; }
+body.cds-skin-creator .cds-footer-highlight * { color: var(--cr-fg) !important; }
+body.cds-skin-creator .cds-footer-highlight .cds-footer-hl-btn { background: var(--cr-ink) !important; color: #fff !important; }
+body.cds-skin-creator .cds-footer-bottom { background: transparent !important; border-top: 1px solid rgba(255,255,255,.12) !important; color: #9e9696 !important; }
+
+/* Overlay de busca Creator (escuro e claro — v5.5.1, sem quebrar contraste) */
+body.cds-skin-creator .cds-search-overlay {
+  background: rgba(10, 2, 3, .82) !important;
+}
+body.cds-skin-creator .cds-search-overlay-inner {
+  background: var(--cr-surface) !important;
+  border: 2px solid var(--cr-edge) !important;
+  box-shadow: 6px 6px 0 var(--cr-hard) !important;
+}
+body.cds-skin-creator .cds-search-overlay .cds-search-form {
+  background: var(--cr-bg) !important;
+  border: 2px solid var(--cr-edge) !important;
+  box-shadow: none !important;
+}
+body.cds-skin-creator .cds-search-overlay .cds-search-form:focus-within {
+  border-color: var(--cr-green) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--cr-green) 24%, transparent) !important;
+}
+body.cds-skin-creator .cds-search-overlay .cds-search-close {
+  background: var(--cr-bg) !important;
+  border: 2px solid var(--cr-edge) !important;
+  color: var(--cr-fg) !important;
+}
+body.cds-skin-creator .cds-search-overlay .cds-search-close:hover {
+  border-color: var(--cr-green) !important;
+  color: var(--cr-green) !important;
+  background: var(--cr-surface) !important;
+}
+body.cds-skin-creator .cds-search-chip {
+  background: var(--cr-bg) !important;
+  border-color: var(--cr-edge) !important;
+  color: var(--cr-fg) !important;
+}
+body.cds-skin-creator .cds-search-esc-hint {
+  background: var(--cr-bg) !important;
+  border-color: var(--cr-edge) !important;
+  color: var(--cr-muted) !important;
+}
+
+body.cds-skin-creator a:focus-visible,
+body.cds-skin-creator button:focus-visible { outline: 3px solid var(--cr-green) !important; outline-offset: 2px; }
+
+@media (max-width: 767px) {
+  body.cds-skin-creator { --cr-shadow: 3px 3px 0 var(--cr-hard); --cr-radius: 16px; }
+  body.cds-skin-creator .cds-post-card:hover { transform: none; box-shadow: var(--cr-shadow) !important; }
+  body.cds-skin-creator .cds-sidebar .widget { padding: 14px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.cds-skin-creator .cds-post-card, body.cds-skin-creator .cds35-card { transition: none; }
+}
+
+/* Prévia: reforços de especificidade contra camadas antigas (menu em pílulas, busca) */
+html body.cds-skin-creator .cds-header .cds-nav-primary a,
+html body.cds-skin-creator .cds-header .cds-nav-primary li > a {
+  background: transparent !important; border-color: transparent !important; box-shadow: none !important; outline: 0;
+}
+html body.cds-skin-creator .cds-header .cds-nav-primary .current-menu-item > a,
+html body.cds-skin-creator .cds-header .cds-nav-primary a:hover { color: var(--cr-green) !important; }
+html body.cds-skin-creator .cds-header .cds-header-search,
+html body.cds-skin-creator .cds-header .cds-menu-toggle { background: transparent !important; box-shadow: none !important; }
+body.cds-skin-creator .cds-ouvir-btn > span:first-child { background: var(--cr-green) !important; color: var(--cr-fg) !important; }
+body.cds-skin-creator .cds-ouvir-btn small { color: var(--cr-muted) !important; opacity: 1 !important; }
+body.cds-skin-creator .cds-feat-label { display: inline-flex !important; width: auto !important; align-self: flex-start; }
+
+/* ── 5.2.2: contraste dos elementos verdes e do modo escuro ─────────── */
+body.cds-skin-creator .cds-feat-label,
+body.cds-skin-creator .cds-twitch-widget .cds-agenda-off-badge h3,
+body.cds-skin-creator .cds-twitch-widget .cds-agenda-off-badge p,
+body.cds-skin-creator .cds-footer-highlight,
+body.cds-skin-creator .cds-footer-highlight *,
+body.cds-skin-creator .cdsov .cdsov-ico,
+body.cds-skin-creator .cds-ouvir-btn > span:first-child,
+body.cds-skin-creator button[type="submit"],
+body.cds-skin-creator .search-submit,
+body.cds-skin-creator .cds-load-more-btn,
+body.cds-skin-creator .cds-read-more,
+body.cds-skin-creator .cds-pagination .current { color: var(--cr-ink) !important; }
+body.cds-skin-creator .cds-footer-highlight .cds-footer-hl-btn { color: #fff !important; }
+body.cds-skin-creator button[type="submit"]:not(.search-submit):not(.wp-block-search__button),
+body.cds-skin-creator .cds-load-more-btn,
+body.cds-skin-creator .cds-footer-hl-btn,
+body.cds-skin-creator .cds-read-more { border-color: var(--cr-ink) !important; box-shadow: 3px 3px 0 var(--cr-fg) !important; }
+body.cds-skin-creator .cds-cat-nav a:hover,
+body.cds-skin-creator .cds-cat-nav .is-active,
+body.cds-skin-creator .cds-tag:hover,
+body.cds-skin-creator .cds-share-bar a:hover,
+body.cds-skin-creator .cds-share-btn:hover { color: var(--cr-ink) !important; }
+body.cds-skin-creator .cds-post-card-thumb { border-bottom-color: var(--cr-edge) !important; }
+body.cds-skin-creator .cds-sidebar .widget li { border-color: var(--cr-soft) !important; }
+body.cds-skin-creator .cds-header { border-bottom-color: var(--cr-green) !important; }
+
+/* Claro (opção "Creator claro") */
+body.cds-skin-creator.cds-skin-light {
+  --cr-bg: #f7f3ec; --cr-card: #ffffff; --cr-surface: #ffffff; --cr-fg: #0b0506;
+  --cr-edge: #0b0506; --cr-hard: #0b0506; --cr-text: #1a1415; --cr-muted: #5b5354; --cr-soft: #e9e3da;
+}
+body.cds-skin-creator.cds-skin-light .cds-search-overlay,
+html[data-theme="light"] body.cds-skin-creator .cds-search-overlay { background: rgba(15, 23, 42, .45) !important; }
+body.cds-skin-creator.cds-skin-light button[type="submit"]:not(.search-submit):not(.wp-block-search__button),
+body.cds-skin-creator.cds-skin-light .cds-load-more-btn,
+body.cds-skin-creator.cds-skin-light .cds-read-more { box-shadow: 3px 3px 0 var(--cr-ink) !important; }
+
+/* Assinatura da marca ao lado do nome (Personalizar → Visual do tema) */
+body.cds-skin-creator .cds-logo-text::after {
+  content: var(--cds-brand-sub, none);
+  display: inline-block; margin-left: 10px; padding: 4px 10px; vertical-align: middle;
+  background: var(--cr-green); color: var(--cr-ink); -webkit-text-fill-color: var(--cr-ink);
+  border-radius: 999px; font-family: var(--cr-font-display); font-weight: 800;
+  font-size: 11px; letter-spacing: .06em; text-transform: uppercase; line-height: 1.2;
+}
+@media (max-width: 480px) { body.cds-skin-creator .cds-logo-text::after { display: none; } }
+
+/* ── 5.2.3: cores do canal Elvis Play Live (análise da arte do canal) ──
+   roxo dominante #5c41b5 · índigo profundo #382b70 · verde plumbob #3ddc56
+   azul #4e82a1 · lavanda #cec5d2. Contrastes WCAG conferidos (texto ≥ 4.5:1). */
+body.cds-skin-creator:not(.cds-skin-light) {
+  --cr-bg: #0e0920;
+  --cr-card: #1a1338;
+  --cr-surface: #1a1338;
+  --cr-edge: #3a2d78;
+  --cr-hard: #3ddc56;
+  --cr-fg: #f5f1ff;
+  --cr-text: #e6e0f5;
+  --cr-muted: #a99fc9;
+  --cr-soft: #2a2150;
+  --cr-green: #3ddc56;
+  --cr-green-dark: #3ddc56;
+  --cr-purple: #8b6cf0;
+  --cr-ink: #0b0718;
+  --cr-head: #0b0718;
+}
+body.cds-skin-creator:not(.cds-skin-light) .cds-topbar { background: #0b0718 !important; }
+body.cds-skin-creator:not(.cds-skin-light) .cds-banner-overlay {
+  background: linear-gradient(180deg, rgba(14,9,32,0) 30%, rgba(56,43,112,.55) 65%, rgba(14,9,32,.95) 100%) !important;
+}
+body.cds-skin-creator:not(.cds-skin-light) .cds-nav-primary .sub-menu { background: #1a1338 !important; }
+body.cds-skin-creator:not(.cds-skin-light) .cds-single-content a,
+body.cds-skin-creator:not(.cds-skin-light) .cds-sidebar .widget a:hover { color: var(--cr-green) !important; }
+body.cds-skin-creator:not(.cds-skin-light) .cds-post-card:hover,
+body.cds-skin-creator:not(.cds-skin-light) .cds35-card:hover { box-shadow: 6px 6px 0 var(--cr-purple) !important; }
+body.cds-skin-creator:not(.cds-skin-light) .cds-single-content h2::after { background: linear-gradient(90deg, var(--cr-green), var(--cr-purple)) !important; }
+body.cds-skin-creator:not(.cds-skin-light) .cds-footer { background: #0b0718 !important; }
+
+/* ── 5.2.4: logotipo Creator ───────────────────────────────────────── */
+body.cds-skin-creator .cds-lk {
+  display: inline-flex !important; align-items: center; gap: 10px; text-decoration: none !important;
+  line-height: 1 !important;
+}
+body.cds-skin-creator .cds-lk::after { display: none !important; content: none !important; } /* o selo antigo vira a 2ª linha */
+body.cds-skin-creator .cds-lk-mark {
+  width: 44px; height: 44px; flex: 0 0 44px;
+  filter: drop-shadow(3px 3px 0 var(--cr-hard));
+  transition: transform .35s cubic-bezier(.2,.9,.3,1.4);
+}
+body.cds-skin-creator .cds-lk:hover .cds-lk-mark { transform: rotate(-12deg) scale(1.06); }
+body.cds-skin-creator .cds-lk-txt { display: flex; flex-direction: column; gap: 4px; }
+body.cds-skin-creator .cds-lk-name {
+  font-family: var(--cr-font-display); font-weight: 900; font-size: 23px; letter-spacing: -.035em;
+  color: #fff; -webkit-text-fill-color: #fff; white-space: nowrap;
+}
+body.cds-skin-creator .cds-lk-dos {
+  color: var(--cr-green); -webkit-text-fill-color: var(--cr-green);
+  font-weight: 800; font-size: .72em; vertical-align: .12em; margin: 0 .05em; font-style: italic;
+}
+body.cds-skin-creator .cds-lk-sub {
+  align-self: flex-start;
+  font-family: var(--cr-font-display); font-weight: 800; font-size: 10px; letter-spacing: .22em;
+  text-transform: uppercase; color: var(--cr-ink); -webkit-text-fill-color: var(--cr-ink);
+  background: linear-gradient(90deg, var(--cr-green), #8b6cf0); padding: 3px 8px 3px 9px; border-radius: 999px;
+}
+body.cds-skin-creator .cds-lk:focus-visible { outline: 3px solid var(--cr-green); outline-offset: 4px; border-radius: 10px; }
+@media (max-width: 480px) {
+  body.cds-skin-creator .cds-lk-mark { width: 36px; height: 36px; flex-basis: 36px; }
+  body.cds-skin-creator .cds-lk-name { font-size: 19px; }
+  body.cds-skin-creator .cds-lk-sub { font-size: 8.5px; letter-spacing: .16em; }
+}
+@media (prefers-reduced-motion: reduce) { body.cds-skin-creator .cds-lk:hover .cds-lk-mark { transform: none; } }
+
+/* ── 5.2.5: logos oficiais (imagem) ────────────────────────────────── */
+body.cds-skin-creator .cds-lk--img { gap: 14px; }
+body.cds-skin-creator .cds-lk--img picture { display: block; line-height: 0; }
+body.cds-skin-creator .cds-lk--img img { display: block; width: auto; max-width: none; }
+body.cds-skin-creator .cds-lk-main img { height: 46px; }
+body.cds-skin-creator .cds-lk-channel img { height: 42px; }
+body.cds-skin-creator .cds-lk-sep { width: 2px; height: 34px; border-radius: 2px; background: linear-gradient(180deg, var(--cr-green), #8b6cf0); }
+body.cds-skin-creator .cds-lk--img .cds-lk-main { transition: transform .3s cubic-bezier(.2,.9,.3,1.4); }
+body.cds-skin-creator .cds-lk--img:hover .cds-lk-main { transform: translateY(-2px) rotate(-1.5deg); }
+@media (max-width: 1100px) { body.cds-skin-creator .cds-lk-main img { height: 40px; } body.cds-skin-creator .cds-lk-channel img { height: 36px; } }
+@media (max-width: 600px) {
+  body.cds-skin-creator .cds-header .cds-lk--header:not(.has-mob-channel) .cds-lk-sep,
+  body.cds-skin-creator .cds-header .cds-lk--header:not(.has-mob-channel) .cds-lk-channel-link { display: none; }
+  body.cds-skin-creator .cds-header .cds-lk-main img { height: var(--lk-hm, 34px); }
+}
+@media (prefers-reduced-motion: reduce) { body.cds-skin-creator .cds-lk--img:hover .cds-lk-main { transform: none; } }
+
+/* 5.2.5: tamanhos e efeitos vindos do Personalizador */
+body.cds-skin-creator .cds-lk--img { gap: var(--lk-gap, 14px); }
+body.cds-skin-creator .cds-lk-main img { height: var(--lk-h, 46px); }
+body.cds-skin-creator .cds-lk-channel img { height: var(--lk-hc, 42px); }
+body.cds-skin-creator .cds-lk-sep { height: calc(var(--lk-hc, 42px) * .8); }
+body.cds-skin-creator .cds-lk--fx-none:hover .cds-lk-main { transform: none; }
+body.cds-skin-creator .cds-lk--fx-glow:hover .cds-lk-main { transform: none; filter: drop-shadow(0 0 10px rgba(61,220,86,.7)); }
+@media (max-width: 1100px) { body.cds-skin-creator .cds-lk-main img { height: calc(var(--lk-h, 46px) * .87); } body.cds-skin-creator .cds-lk-channel img { height: calc(var(--lk-hc, 42px) * .86); } }
+@media (max-width: 600px) { body.cds-skin-creator .cds-lk-main img { height: var(--lk-hm, 34px); } }
+
+/* ── 2027 beta: cabeçalho igual ao layout do Figma ─────────────────── */
+body.cds-skin-creator .cds-theme-toggle { display: inline-flex !important; }
+body.cds-skin-creator .cds-header-socials a,
+body.cds-skin-creator .cds-header-socials .cds-social-link {
+  background: var(--cr-surface) !important; color: var(--cr-fg) !important;
+  border: 2px solid var(--cr-edge) !important; border-radius: 12px !important; box-shadow: none !important;
+}
+body.cds-skin-creator .cds-header-socials a:hover { border-color: var(--cr-green) !important; color: var(--cr-green) !important; }
+html body.cds-skin-creator .cds-header .cds-header-cta {
+  background: var(--cr-green) !important; color: var(--cr-ink) !important;
+  border: 2px solid var(--cr-ink) !important; border-radius: 999px !important;
+  font-family: var(--cr-font-display) !important; font-weight: 800 !important; text-transform: uppercase;
+  box-shadow: 3px 3px 0 var(--cr-fg) !important;
+}
+html body.cds-skin-creator .cds-header .cds-header-cta:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--cr-fg) !important; }
+html body.cds-skin-creator .cds-header .cds-header-search,
+html body.cds-skin-creator .cds-header .cds-theme-toggle {
+  background: var(--cr-surface) !important; border: 2px solid var(--cr-edge) !important; color: var(--cr-fg) !important;
+}
+/* Botão sol/lua: no Creator, o visitante alterna entre o escuro e o claro do próprio Creator */
+html[data-theme="light"] body.cds-skin-creator {
+  --cr-bg: #f7f3ec; --cr-card: #ffffff; --cr-surface: #ffffff; --cr-fg: #0b0506;
+  --cr-edge: #0b0506; --cr-hard: #0b0506; --cr-text: #1a1415; --cr-muted: #5b5354; --cr-soft: #e9e3da; --cr-green-dark: #007a24;
+}
+
+
+/* ── 5.3.7: ícones de widgets/categorias + cabeçalho mobile unificado no Creator ── */
+body.cds-skin-creator .cds-sidebar .widget-title,
+body.cds-skin-creator .cds-sidebar .widget :is(.wp-block-heading, .wp-block-search__label) {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  color: var(--cr-fg) !important;
+  font-family: var(--cr-font-display) !important;
+  font-weight: 800 !important;
+  font-size: 1.12rem !important;
+  letter-spacing: -.02em;
+  text-transform: none !important;
+  border: 0 !important;
+  padding: 0 !important;
+  margin: 0 0 14px !important;
+}
+body.cds-skin-creator .cds-widget-ico-wrap {
+  background: color-mix(in srgb, var(--cr-green) 16%, transparent) !important;
+  border: 1.5px solid color-mix(in srgb, var(--cr-green) 48%, transparent) !important;
+  color: var(--cr-green-dark, var(--cr-green)) !important;
+}
+body.cds-skin-creator .cds-sidebar .cds-cat-count {
+  background: var(--cr-bg) !important;
+  border: 1.5px solid var(--cr-soft) !important;
+  color: var(--cr-muted) !important;
+}
+body.cds-skin-creator .cds-sidebar li > a:hover .cds-cat-count {
+  border-color: var(--cr-green) !important;
+  color: var(--cr-fg) !important;
+}
+
+/* Cabeçalho Creator: os 3 botões de ícone (busca, tema, menu) com visual idêntico e sem borda dupla */
+html body.cds-skin-creator .cds-header .cds-header-search {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+html body.cds-skin-creator .cds-header .cds-header-search button,
+html body.cds-skin-creator .cds-header .cds-theme-toggle,
+html body.cds-skin-creator .cds-header .cds-menu-toggle {
+  background: var(--cr-surface) !important;
+  border: 2px solid var(--cr-edge) !important;
+  color: var(--cr-fg) !important;
+  border-radius: 11px !important;
+  box-shadow: none !important;
+}
+html body.cds-skin-creator .cds-header .cds-header-search button:hover,
+html body.cds-skin-creator .cds-header .cds-theme-toggle:hover,
+html body.cds-skin-creator .cds-header .cds-menu-toggle:hover {
+  border-color: var(--cr-green) !important;
+  color: var(--cr-green) !important;
+}
+@media (max-width: 767px) {
+  html body.cds-skin-creator .cds-header .cds-header-search button,
+  html body.cds-skin-creator .cds-header .cds-theme-toggle,
+  html body.cds-skin-creator .cds-header .cds-menu-toggle {
+    border-width: 1.5px !important;
+    border-radius: 10px !important;
+  }
+  body.cds-skin-creator .cds-header .cds-lk--header { gap: var(--lk-gapm, 10px) !important; }
+  body.cds-skin-creator .cds-header .cds-lk-main img { height: var(--lk-hm, 28px) !important; max-height: var(--lk-hm, 28px) !important; }
+  body.cds-skin-creator .cds-header .cds-lk-channel img { height: var(--lk-hcm, 25px) !important; max-height: var(--lk-hcm, 25px) !important; }
+  body.cds-skin-creator .cds-header .cds-lk-sep { height: calc(var(--lk-hcm, 25px) * 0.88) !important; }
+}
+@media (max-width: 380px) {
+  body.cds-skin-creator .cds-header .cds-lk--header { gap: min(var(--lk-gapm, 10px), 7px) !important; }
+  body.cds-skin-creator .cds-header .cds-lk-main img { height: min(var(--lk-hm, 28px), 24px) !important; max-height: min(var(--lk-hm, 28px), 24px) !important; }
+  body.cds-skin-creator .cds-header .cds-lk-channel img { height: min(var(--lk-hcm, 25px), 21px) !important; max-height: min(var(--lk-hcm, 25px), 21px) !important; }
+  body.cds-skin-creator .cds-header .cds-lk-sep { height: 19px !important; }
+}
+
+
+/* ── 5.4.0: Agenda Global 2026 v2 integrada ao visual Creator ── */
+body.cds-skin-creator .cds-sidebar .widget:has(.cds-tw2.is-v2026) {
+  padding: 0 !important;
+  overflow: hidden;
+}
+body.cds-skin-creator .cds-tw2.is-v2026 {
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: calc(var(--cr-radius, 18px) - 2px) !important;
+}
+body.cds-skin-creator .cds-tw2.is-v2026 .cds-tw2-day.is-today {
+  border-color: var(--cr-green) !important;
+}
+body.cds-skin-creator .cds-tw2.is-v2026 .cds-tw2-row.is-today {
+  border-left-color: var(--cr-green) !important;
+}
+
+/* ── 5.4.5 / 5.6.0: Seções compactas e Home Duo no visual Creator ── */
+body.cds-skin-creator.cds32-sidebar-sections .cds-widgets-sections .widget:not(:has(.cds-reserva)):not(:has(.cds-dw-root)) {
+  border-radius: var(--cds-widget-radius, var(--cr-radius, 18px)) !important;
+}
+body.cds-skin-creator .cds-home-duo-agenda .cds-tw2.is-v2026 {
+  border: 2px solid var(--cr-edge) !important;
+  box-shadow: var(--cr-shadow) !important;
+}
+body.cds-skin-creator .cds-home-duo-discord .cds-dw-card {
+  border: 2px solid var(--cr-edge) !important;
+  box-shadow: var(--cr-shadow) !important;
+}

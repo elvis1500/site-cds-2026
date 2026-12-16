@@ -1,0 +1,15 @@
+/* CDS 3.5 — acabamento editorial, sem letra capitular */
+.cds-single-content > p:first-of-type::first-letter,
+.entry-content > p:first-of-type::first-letter {float:none!important;font-size:inherit!important;line-height:inherit!important;font-weight:inherit!important;margin:0!important;color:inherit!important;letter-spacing:inherit!important}
+.cds-single-content > p:first-of-type {margin-top:0}
+.cds-single-content {overflow-wrap:break-word;hyphens:auto}
+.cds-single-content p {margin-block:0 1.35em}
+.cds-single-content :is(h2,h3,h4) {text-wrap:pretty;scroll-margin-top:110px}
+.cds-single-content ul {list-style:none;padding-inline-start:0;margin-block:0 1.4em}
+.cds-single-content ol {list-style:decimal;padding-inline-start:1.45em;margin-block:0 1.4em}
+.cds-single-content li > ul {margin-inline-start:0;padding-inline-start:1em;margin-block:.55em 0}
+.cds-single-content :is(figure,.wp-block-image) {max-width:100%;margin-block:1.7em}
+.cds-single-content :is(img,video,iframe) {max-width:100%}
+.cds-single-content figcaption {line-height:1.5;text-align:center}
+.cds-single-title {text-wrap:balance}
+@media(max-width:767px){.cds-single-content{hyphens:none}.cds-single-content p{margin-bottom:1.2em}}

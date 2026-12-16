@@ -1,0 +1,91 @@
+/* Cidade dos Sims 4.2 — compartilhamento contextual, sem alterações nos outros ícones sociais. */
+.single-post .cds-share-bar:not(.cds-share-floating),
+.single .cds-share-bar:not(.cds-share-floating) {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 8px !important;
+  width: max-content;
+  max-width: 100%;
+  min-height: 0;
+  margin-block: 20px 24px !important;
+  padding: 8px !important;
+  border: 1px solid var(--cds-color-border, #283368);
+  border-radius: 14px;
+  background: var(--cds-color-bg-card, #0a0e3a);
+  box-shadow: none;
+  box-sizing: border-box;
+  vertical-align: middle;
+}
+.single-post .cds-share-bar .cds-share-btn,
+.single .cds-share-bar .cds-share-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 42px;
+  width: 42px;
+  min-width: 42px;
+  height: 42px;
+  min-height: 42px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--cds-color-border, #283368) 80%, #ffffff 10%);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--cds-color-bg-card, #0a0e3a) 78%, #ffffff 5%);
+  color: var(--cds-socials-color, var(--cds-color-text-muted, #a9b6d8));
+  line-height: 1;
+  text-decoration: none;
+  box-shadow: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color .16s ease, border-color .16s ease, color .16s ease, transform .16s ease;
+}
+.single .cds-share-bar .cds-share-btn svg,
+.single-post .cds-share-bar .cds-share-btn svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+  max-width: 20px;
+  max-height: 20px;
+  flex-shrink: 0;
+}
+.single .cds-share-bar .cds-share-btn:hover,
+.single-post .cds-share-bar .cds-share-btn:hover { transform: translateY(-1px); }
+.single .cds-share-bar .cds-share-btn:focus-visible,
+.single-post .cds-share-bar .cds-share-btn:focus-visible {
+  outline: 2px solid var(--cds-color-accent, #00e5ff);
+  outline-offset: 3px;
+}
+/* Preserve alinhamentos definidos no Personalizador. */
+body.cds32-share-align-center.single .cds-share-bar:not(.cds-share-floating),
+body.cds32-share-center.single .cds-share-bar:not(.cds-share-floating) { margin-inline: auto !important; }
+body.cds32-share-align-right.single .cds-share-bar:not(.cds-share-floating) { margin-inline: 0 0 !important; margin-left: auto !important; }
+body.cds32-share-minimal.single .cds-share-bar:not(.cds-share-floating) { background: transparent; border: 0; padding-inline: 0 !important; }
+/* Barra flutuante tem posicionamento próprio e não deve assumir a aparência de linha. */
+.single .cds-share-bar.cds-share-floating .cds-share-btn { min-width: 42px; min-height: 42px; }
+@media (max-width: 600px) {
+  .single .cds-share-bar:not(.cds-share-floating),
+  .single-post .cds-share-bar:not(.cds-share-floating) {
+    display: flex;
+    width: 100%;
+    max-width: 100%;
+    justify-content: flex-start;
+    flex-direction: row;
+    flex-wrap: wrap;
+    padding: 8px !important;
+    gap: 8px !important;
+    margin-block: 16px 20px !important;
+  }
+  .single .cds-share-bar:not(.cds-share-floating) .cds-share-btn {
+    flex: 0 0 44px;
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    min-height: 44px;
+    border-radius: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .single .cds-share-bar .cds-share-btn { transition: none; transform: none !important; }
+}

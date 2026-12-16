@@ -1,0 +1,70 @@
+/* Cidade dos Sims 3.2 — composição do portal. Carregado por último. */
+.cds-site-wrapper, .cds-site-wrapper * { box-sizing: border-box; }
+.cds-header .cds-header-inner { min-width: 0; gap: clamp(9px, 1.25vw, 20px); }
+.cds-header .cds-logo, .cds-header .cds-header-end { flex-shrink: 0; }
+/* v5.1.5: rolagem horizontal removida — cortava o dropdown e alargava o drawer. Overflow agora é tratado pelo item "Mais" (main.js). */
+.cds-header .cds-nav-primary { min-width: 0; max-width: 100%; }
+@media (min-width: 1201px) { .cds-header .cds-nav-primary > ul, .cds-header .cds-nav-primary > div > ul { flex-wrap: nowrap; width: max-content; max-width: none; } }
+.cds-header .cds-nav-primary ul > li { flex: 0 0 auto; }
+.cds-header .cds-nav-primary ul > li > a { white-space: nowrap; }
+body.cds32-nav-left .cds-nav-primary { margin-left: 0; margin-right: auto; }
+body.cds32-nav-center .cds-nav-primary { margin-left: auto; margin-right: auto; }
+body.cds32-nav-right .cds-nav-primary { margin-left: auto; }
+.cds-content-area { display: grid; grid-template-columns: minmax(0, 1fr) var(--cds-sidebar-width, 300px); align-items: start; }
+.cds-content-area > * { min-width: 0; }
+body.cds32-sidebar-right .cds-content-area { grid-template-columns: minmax(0, 1fr) var(--cds-sidebar-width, 300px); }
+body.cds32-sidebar-right .cds-content-area > .cds-main { grid-column: 1; grid-row: 1; }
+body.cds32-sidebar-right .cds-content-area > .cds-sidebar { grid-column: 2; grid-row: 1; }
+body.cds32-sidebar-left .cds-content-area { grid-template-columns: var(--cds-sidebar-width, 300px) minmax(0, 1fr); }
+body.cds32-sidebar-left .cds-content-area > .cds-sidebar { grid-column: 1; grid-row: 1; }
+body.cds32-sidebar-left .cds-content-area > .cds-main { grid-column: 2; grid-row: 1; }
+body.cds32-sidebar-none .cds-content-area,
+body.cds32-sidebar-sections .cds-content-area { grid-template-columns: minmax(0, 1fr); }
+body.cds32-sidebar-none .cds-content-area > .cds-sidebar { display: none; }
+body.cds32-sidebar-sections .cds-content-area > .cds-main { grid-column: 1; grid-row: 1; }
+body.cds32-sidebar-sections .cds-content-area > .cds-sidebar { grid-column: 1; grid-row: 2; width: 100%; }
+body.cds32-cols-2 #cds-posts-grid { grid-template-columns: repeat(2, minmax(0,1fr)) !important; }
+body.cds32-cols-3 #cds-posts-grid { grid-template-columns: repeat(3, minmax(0,1fr)) !important; }
+body.cds32-cols-4 #cds-posts-grid { grid-template-columns: repeat(4, minmax(0,1fr)) !important; }
+body.cds32-posts-grid #cds-posts-grid > *, body.cds32-posts-compact #cds-posts-grid > * { grid-column: auto !important; grid-row: auto !important; }
+body.cds32-posts-compact #cds-posts-grid { gap: 12px !important; }
+body.cds32-posts-compact .cds-post-card-body { padding: 12px !important; }
+body.cds32-posts-list #cds-posts-grid { display: flex !important; flex-direction: column; gap: 16px; }
+body.cds32-posts-list #cds-posts-grid > .cds-post-card { display: grid; grid-template-columns: minmax(160px, 35%) minmax(0,1fr); min-height: 160px; }
+body.cds32-posts-list .cds-post-card-thumb { height: 100%; min-height: 160px; }
+body.cds32-posts-list .cds-post-card-thumb img { width: 100%; height: 100%; object-fit: cover; }
+body.cds32-posts-list #cds-posts-grid > .cds-post-featured { width: 100%; }
+body.cds32-cards-borderless .cds-post-card { border: 0 !important; background: transparent; box-shadow: none !important; }
+body.cds32-cards-boxed .cds-post-card { border: 1px solid var(--cds-color-border) !important; }
+.cds32-post-excerpt { color: var(--cds-color-text-muted); font-size: .9rem; line-height: 1.55; margin: 9px 0; }
+/* Compartilhamento discreto, sem caixa exagerada acima do texto */
+.cds-share-bar { width: fit-content; max-width: 100%; min-height: 0; padding: 8px 10px !important; margin: 16px 0 !important; gap: 6px !important; justify-content: flex-start; border-radius: 12px; }
+.cds-share-bar .cds-share-btn { width: 34px; height: 34px; min-width: 34px; flex: 0 0 34px; }
+body.cds32-share-center .cds-share-bar { margin-inline: auto !important; }
+body.cds32-share-minimal .cds-share-bar { background: transparent; border: none; padding-inline: 0 !important; }
+body.cds32-share-align-center .cds-share-bar { margin-inline: auto !important; }
+body.cds32-share-align-right .cds-share-bar { margin-left: auto !important; margin-right: 0 !important; }
+body.cds32-share-align-left .cds-share-bar { margin-left: 0 !important; margin-right: auto !important; }
+@media (max-width: 1024px) {
+  body.cds32-sidebar-right .cds-content-area,
+  body.cds32-sidebar-left .cds-content-area { grid-template-columns: minmax(0,1fr) !important; }
+  body.cds32-sidebar-right .cds-content-area > .cds-sidebar,
+  body.cds32-sidebar-right .cds-content-area > .cds-main,
+  body.cds32-sidebar-left .cds-content-area > .cds-sidebar,
+  body.cds32-sidebar-left .cds-content-area > .cds-main { grid-column: 1; grid-row: auto; }
+  body.cds32-sidebar-right .cds-content-area > .cds-sidebar,
+  body.cds32-sidebar-left .cds-content-area > .cds-sidebar { grid-row: 2; }
+  body.cds32-sidebar-right .cds-content-area > .cds-main,
+  body.cds32-sidebar-left .cds-content-area > .cds-main { grid-row: 1; }
+  body.cds32-cols-4 #cds-posts-grid, body.cds32-cols-3 #cds-posts-grid { grid-template-columns: repeat(2,minmax(0,1fr)) !important; }
+}
+@media (max-width: 767px) {
+  .cds-header .cds-nav-primary { overflow-x: visible; }
+  body.cds32-mobile-1 #cds-posts-grid { grid-template-columns: minmax(0,1fr) !important; }
+  body.cds32-mobile-2 #cds-posts-grid { grid-template-columns: repeat(2,minmax(0,1fr)) !important; }
+  body.cds32-posts-list #cds-posts-grid > .cds-post-card { grid-template-columns: minmax(105px,38%) minmax(0,1fr); min-height: 126px; }
+  body.cds32-posts-list .cds-post-card-thumb { min-height: 126px; }
+  .cds-share-bar { padding: 5px 7px !important; gap: 4px !important; max-width: 100%; }
+  .cds-share-bar .cds-share-btn { width: 32px; height: 32px; min-width: 32px; flex-basis: 32px; }
+}
+@media (prefers-reduced-motion: reduce) { .cds-post-card { transition: none !important; } }

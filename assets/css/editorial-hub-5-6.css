@@ -1,0 +1,903 @@
+/* ==========================================================================
+   CDS 5.6.3 — Hub Editorial Profissional, Card Destaque & Menu Profissional
+   - 3 tipos de seções editoriais por categoria (magazine, grid_cards, hero_strip)
+   - Widget Editorial container-responsive (compact_list + 3 formatos)
+   - Card de imagem destaque personalizável (split | overlay | magazine)
+   - Botão "Carregar Mais" refinado e menu desktop sem bordas pesadas/dupla seta
+   ========================================================================== */
+
+/* ── 1. Cabeçalho da lista de notícias com ícone e subtítulo ── */
+.cds-news-section-head .cds-section-title {
+  --cds-sec-acc: var(--cds-news-accent, var(--cds-color-primary, #3a5bff));
+}
+.cds-sec-ico-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--cds-news-accent, var(--cds-color-primary, #3a5bff)) 18%, transparent);
+  border: 1px solid color-mix(in srgb, var(--cds-news-accent, var(--cds-color-primary, #3a5bff)) 42%, transparent);
+  color: var(--cds-news-accent, var(--cds-color-accent, #00e5ff));
+}
+[data-theme="light"] .cds-sec-ico-badge {
+  color: var(--cds-news-accent, var(--cds-color-primary, #2563eb));
+}
+.cds-section-subtitle {
+  margin: -10px 0 18px;
+  font-size: 0.9rem;
+  color: var(--cds-color-text-muted);
+  line-height: 1.45;
+}
+
+/* ── 2. Card de Imagem Destaque (1º post da Home): 3 estilos ── */
+/* Estilo Overlay: capa cinemática com título e categoria sobre a imagem */
+.cds-post-featured.cds-feat-style-overlay {
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-end !important;
+  min-height: clamp(320px, 42vw, 460px) !important;
+  overflow: hidden !important;
+  border-radius: var(--cds-finish-radius, 18px) !important;
+}
+.cds-post-featured.cds-feat-style-overlay .cds-feat-img {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-height: none !important;
+  z-index: 0 !important;
+}
+.cds-post-featured.cds-feat-style-overlay .cds-feat-img::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(6, 10, 28, 0.14) 0%, rgba(6, 10, 28, 0.62) 48%, rgba(6, 10, 28, 0.96) 100%);
+  pointer-events: none;
+}
+.cds-post-featured.cds-feat-style-overlay .cds-feat-body {
+  position: relative !important;
+  z-index: 2 !important;
+  padding: clamp(20px, 3vw, 34px) !important;
+  background: transparent !important;
+  max-width: 780px;
+}
+.cds-post-featured.cds-feat-style-overlay .cds-feat-title,
+.cds-post-featured.cds-feat-style-overlay .cds-feat-title a {
+  color: #ffffff !important;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.45);
+}
+.cds-post-featured.cds-feat-style-overlay .cds-feat-excerpt,
+.cds-post-featured.cds-feat-style-overlay .cds-feat-meta,
+.cds-post-featured.cds-feat-style-overlay .cds-feat-meta a {
+  color: rgba(241, 245, 249, 0.88) !important;
+}
+
+/* Estilo Magazine: imagem widescreen no topo + corpo editorial amplo abaixo */
+.cds-post-featured.cds-feat-style-magazine {
+  display: flex !important;
+  flex-direction: column !important;
+  min-height: auto !important;
+}
+.cds-post-featured.cds-feat-style-magazine .cds-feat-img {
+  width: 100% !important;
+  aspect-ratio: 21 / 9;
+  min-height: 220px;
+  max-height: 390px;
+}
+.cds-post-featured.cds-feat-style-magazine .cds-feat-body {
+  padding: clamp(18px, 2.5vw, 28px) !important;
+}
+
+/* ── 3. Botão "Carregar Mais" refinado, centralizado e confiável ── */
+.cds-load-more-wrap {
+  display: flex !important;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin: 26px 0 18px !important;
+  padding: 4px 0 !important;
+}
+body:not(.cds-skin-creator) .cds-load-more-btn {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 46px;
+  padding: 0 28px !important;
+  border-radius: 999px !important;
+  border: 1.5px solid color-mix(in srgb, var(--cds-color-accent, #00e5ff) 70%, var(--cds-color-primary, #3a5bff)) !important;
+  background: color-mix(in srgb, var(--cds-color-primary, #3a5bff) 16%, rgba(8, 13, 40, 0.86)) !important;
+  color: #f8fafc !important;
+  font-size: 0.86rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.04em !important;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 10px 28px -12px color-mix(in srgb, var(--cds-color-accent, #00e5ff) 55%, transparent);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+}
+body:not(.cds-skin-creator) .cds-load-more-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, var(--cds-color-primary, #3a5bff), var(--cds-color-accent, #00e5ff)) !important;
+  border-color: transparent !important;
+  color: #041024 !important;
+  box-shadow: 0 14px 32px -10px color-mix(in srgb, var(--cds-color-accent, #00e5ff) 70%, transparent);
+}
+[data-theme="light"] body:not(.cds-skin-creator) .cds-load-more-btn {
+  background: #ffffff !important;
+  border-color: var(--cds-color-primary, #2563eb) !important;
+  color: var(--cds-color-primary, #1d4ed8) !important;
+  box-shadow: 0 8px 22px -14px rgba(37, 99, 235, 0.35);
+}
+[data-theme="light"] body:not(.cds-skin-creator) .cds-load-more-btn:hover:not(:disabled) {
+  background: var(--cds-color-primary, #2563eb) !important;
+  color: #ffffff !important;
+}
+.cds-load-more-btn .cds-lm-ico {
+  display: inline-flex;
+  align-items: center;
+  transition: transform 0.2s ease;
+}
+.cds-load-more-btn:hover:not(:disabled) .cds-lm-ico {
+  transform: translateY(2px);
+}
+.cds-load-more-btn .cds-spinner {
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: cdsLmSpin 0.7s linear infinite;
+}
+.cds-load-more-btn.cds-no-more {
+  opacity: 0.65;
+  cursor: default;
+  box-shadow: none !important;
+}
+@keyframes cdsLmSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── 4. SEÇÕES EDITORIAIS POR CATEGORIA (Home, Widget & Shortcode) ── */
+.cds-ed-sec {
+  --ed-accent: var(--cds-color-primary, #3a5bff);
+  container-type: inline-size;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  margin: 26px 0 32px;
+}
+.cds-ed-sec.is-in-widget {
+  margin: 0;
+}
+
+/* Cabeçalho editorial com cor da categoria + ícone + botão "Ver tudo" */
+.cds-ed-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid color-mix(in srgb, var(--ed-accent) 32%, rgba(255, 255, 255, 0.08));
+  position: relative;
+}
+.cds-ed-head::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1.5px;
+  width: 68px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--ed-accent);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--ed-accent) 55%, transparent);
+}
+[data-theme="light"] .cds-ed-head {
+  border-bottom-color: color-mix(in srgb, var(--ed-accent) 26%, rgba(15, 23, 42, 0.08));
+}
+.cds-ed-head .cds-ed-title {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  display: inline-flex !important;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.cds-ed-head .cds-ed-title::before,
+.cds-ed-head .cds-ed-title::after {
+  display: none !important;
+}
+.cds-ed-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--ed-accent) 18%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ed-accent) 48%, transparent);
+  color: var(--ed-accent);
+  box-shadow: 0 6px 16px -8px color-mix(in srgb, var(--ed-accent) 70%, transparent);
+}
+.cds-ed-title-txt {
+  color: var(--cds-color-text);
+  font-weight: 850;
+  letter-spacing: -0.025em;
+}
+.cds-ed-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ed-accent) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ed-accent) 36%, transparent);
+  color: var(--ed-accent) !important;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-decoration: none !important;
+  white-space: nowrap;
+  transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+.cds-ed-more:hover {
+  background: var(--ed-accent);
+  color: #ffffff !important;
+  transform: translateY(-1px);
+}
+
+/* Base dos cards editoriais */
+.cds-ed-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 15px;
+  background: color-mix(in srgb, var(--cds-color-bg-card, #0a0e3a) 90%, rgba(255, 255, 255, 0.03));
+  border: 1px solid color-mix(in srgb, var(--cds-color-border, #1a2060) 65%, rgba(255, 255, 255, 0.09));
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.24s ease;
+}
+.cds-ed-card:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--ed-accent) 62%, transparent);
+  box-shadow: 0 16px 34px -16px rgba(0, 0, 0, 0.55), 0 0 0 1px color-mix(in srgb, var(--ed-accent) 22%, transparent);
+}
+[data-theme="light"] .cds-ed-card {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.09);
+  box-shadow: 0 6px 20px -14px rgba(15, 23, 42, 0.14);
+}
+.cds-ed-card-link {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.cds-ed-thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #0d122c;
+}
+.cds-ed-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cds-ed-card:hover .cds-ed-thumb img {
+  transform: scale(1.05);
+}
+.cds-ed-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--ed-accent);
+  color: #ffffff;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  box-shadow: 0 6px 16px -4px rgba(0, 0, 0, 0.48);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+.cds-ed-badge svg {
+  width: 12px;
+  height: 12px;
+}
+.cds-ed-body {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 13px 14px 14px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.cds-ed-post-title {
+  margin: 0;
+  font-size: 0.94rem;
+  font-weight: 800;
+  line-height: 1.32;
+  letter-spacing: -0.015em;
+  color: var(--cds-color-text);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.cds-ed-post-title a {
+  position: relative;
+  z-index: 2;
+  color: inherit !important;
+  text-decoration: none !important;
+}
+.cds-ed-post-title a:hover {
+  color: var(--ed-accent) !important;
+}
+.cds-ed-excerpt {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.48;
+  color: var(--cds-color-text-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.cds-ed-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--cds-color-text-muted);
+}
+
+/* ── TIPO 1: MAGAZINE (Manchete Grande à esquerda + Lista Lateral à direita) ── */
+.cds-ed-style-magazine .cds-ed-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+.cds-ed-style-magazine .cds-ed-card.is-lead {
+  grid-column: 1;
+  grid-row: 1 / span 6;
+  border-top: 3px solid var(--ed-accent);
+}
+.cds-ed-style-magazine .cds-ed-card.is-lead .cds-ed-thumb {
+  aspect-ratio: 16 / 10;
+}
+.cds-ed-style-magazine .cds-ed-card.is-lead .cds-ed-body {
+  padding: 16px 18px 18px;
+  gap: 9px;
+}
+.cds-ed-style-magazine .cds-ed-card.is-lead .cds-ed-post-title {
+  font-size: clamp(1.08rem, 1.45vw, 1.32rem);
+  -webkit-line-clamp: 3;
+}
+.cds-ed-style-magazine .cds-ed-card.is-item {
+  grid-column: 2;
+  flex-direction: row;
+  align-items: center;
+  padding: 9px;
+  gap: 11px;
+}
+.cds-ed-style-magazine .cds-ed-card.is-item .cds-ed-thumb {
+  flex: 0 0 96px;
+  width: 96px;
+  height: 70px;
+  aspect-ratio: auto;
+  border-radius: 10px;
+}
+.cds-ed-style-magazine .cds-ed-card.is-item .cds-ed-body {
+  padding: 0;
+  gap: 4px;
+}
+.cds-ed-style-magazine .cds-ed-card.is-item .cds-ed-post-title {
+  font-size: 0.86rem;
+}
+
+/* ── TIPO 2: GRID CARDS (Grade Editorial Colorida) ── */
+.cds-ed-style-grid_cards .cds-ed-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 14px;
+}
+.cds-ed-style-grid_cards .cds-ed-card {
+  border-top: 3px solid var(--ed-accent);
+}
+
+/* ── TIPO 3: HERO STRIP (Capas Cinemáticas com Título sobre a Imagem) ── */
+.cds-ed-style-hero_strip .cds-ed-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 14px;
+}
+.cds-ed-style-hero_strip .cds-ed-card {
+  min-height: 230px;
+  justify-content: flex-end;
+  background: #080c24;
+  border-bottom: 3px solid var(--ed-accent);
+}
+.cds-ed-style-hero_strip .cds-ed-thumb {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  aspect-ratio: auto;
+}
+.cds-ed-style-hero_strip .cds-ed-thumb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(8, 12, 32, 0.14) 0%, rgba(8, 12, 32, 0.58) 50%, rgba(8, 12, 32, 0.96) 100%);
+  pointer-events: none;
+}
+.cds-ed-style-hero_strip .cds-ed-body {
+  position: relative;
+  z-index: 2;
+  flex: 0 0 auto;
+  padding: 15px;
+}
+.cds-ed-style-hero_strip .cds-ed-post-title,
+.cds-ed-style-hero_strip .cds-ed-post-title a {
+  color: #ffffff !important;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+}
+.cds-ed-style-hero_strip .cds-ed-meta {
+  color: rgba(241, 245, 249, 0.82);
+}
+
+/* ── TIPO 4: COMPACT LIST (Ideal para widgets de barra lateral) ── */
+.cds-ed-style-compact_list .cds-ed-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.cds-ed-style-compact_list .cds-ed-card {
+  flex-direction: row;
+  align-items: center;
+  padding: 8px;
+  gap: 10px;
+  border-left: 3px solid var(--ed-accent);
+}
+.cds-ed-style-compact_list .cds-ed-thumb {
+  flex: 0 0 74px;
+  width: 74px;
+  height: 54px;
+  aspect-ratio: auto;
+  border-radius: 8px;
+}
+.cds-ed-style-compact_list .cds-ed-body {
+  padding: 0;
+  gap: 4px;
+}
+.cds-ed-style-compact_list .cds-ed-post-title {
+  font-size: 0.84rem;
+}
+
+/* ── Responsividade por @container (seções editoriais 100% adaptáveis!) ── */
+@container (max-width: 680px) {
+  .cds-ed-style-magazine .cds-ed-grid {
+    grid-template-columns: 1fr;
+  }
+  .cds-ed-style-magazine .cds-ed-card.is-lead,
+  .cds-ed-style-magazine .cds-ed-card.is-item {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}
+@container (max-width: 480px) {
+  .cds-ed-style-hero_strip .cds-ed-grid {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+  }
+  .cds-ed-style-hero_strip .cds-ed-grid::-webkit-scrollbar {
+    display: none;
+  }
+  .cds-ed-style-hero_strip .cds-ed-card {
+    flex: 0 0 82%;
+    min-height: 205px;
+    scroll-snap-align: start;
+  }
+  .cds-ed-style-magazine .cds-ed-card.is-item .cds-ed-thumb {
+    flex-basis: 78px;
+    width: 78px;
+    height: 58px;
+  }
+}
+
+/* ── 5. MENU DESKTOP PROFISSIONAL (fim das caixas pesadas em torno de cada link!) v5.6.3 ── */
+@media (min-width: 1201px) {
+  /* Remove bordas pesadas legadas de cds38_nav_style-glass quando usando os presets modernos */
+  body:is(.elv-menu-preset-pill, .elv-menu-preset-floating, .elv-menu-preset-underline) .cds-nav-primary > ul > li > a,
+  body:is(.elv-menu-preset-pill, .elv-menu-preset-floating, .elv-menu-preset-underline) .cds-nav-primary > div > ul > li > a {
+    border: 1px solid transparent !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 8px var(--elv-header-menu-padding, 13px) !important;
+  }
+  body:is(.elv-menu-preset-pill, .elv-menu-preset-floating, .elv-menu-preset-underline) .cds-nav-primary > ul > li.menu-item-has-children > a::before {
+    display: none !important;
+    content: none !important;
+  }
+  body.elv-menu-preset-pill .cds-nav-primary > ul > li > a:hover {
+    background: color-mix(in srgb, var(--elv-header-menu-hover, var(--cds-color-accent)) 11%, rgba(255, 255, 255, 0.04)) !important;
+    border-color: color-mix(in srgb, var(--elv-header-menu-hover, var(--cds-color-accent)) 22%, transparent) !important;
+  }
+  body.elv-menu-preset-pill .cds-nav-primary > ul > li.current-menu-item > a,
+  body.elv-menu-preset-pill .cds-nav-primary > ul > li.current-menu-ancestor > a {
+    background: color-mix(in srgb, var(--elv-header-menu-active, var(--cds-color-primary)) 15%, rgba(255, 255, 255, 0.04)) !important;
+    border-color: color-mix(in srgb, var(--elv-header-menu-active, var(--cds-color-accent)) 30%, transparent) !important;
+  }
+  body.elv-menu-preset-floating .cds-nav-primary > ul > li > a:hover {
+    background: rgba(255, 255, 255, 0.09) !important;
+  }
+  body.elv-menu-preset-floating .cds-nav-primary > ul > li.current-menu-item > a,
+  body.elv-menu-preset-floating .cds-nav-primary > ul > li.current-menu-ancestor > a {
+    background: linear-gradient(135deg, var(--elv-header-menu-active, var(--cds-color-primary, #3a5bff)), color-mix(in srgb, var(--elv-header-menu-active, var(--cds-color-accent, #00e5ff)) 68%, var(--cds-color-primary, #3a5bff))) !important;
+    color: #ffffff !important;
+    box-shadow: 0 6px 16px -6px color-mix(in srgb, var(--cds-color-primary, #3a5bff) 75%, transparent) !important;
+  }
+  [data-theme="light"] body.elv-menu-preset-pill .cds-nav-primary > ul > li > a:hover {
+    background: rgba(15, 23, 42, 0.06) !important;
+    border-color: rgba(15, 23, 42, 0.08) !important;
+  }
+  [data-theme="light"] body.elv-menu-preset-pill .cds-nav-primary > ul > li.current-menu-item > a,
+  [data-theme="light"] body.elv-menu-preset-pill .cds-nav-primary > ul > li.current-menu-ancestor > a {
+    background: color-mix(in srgb, var(--cds-color-primary, #2563eb) 10%, #ffffff) !important;
+    border-color: color-mix(in srgb, var(--cds-color-primary, #2563eb) 24%, transparent) !important;
+  }
+  /* Seta única refinada (.cds-nav-arrow) */
+  .cds-nav-primary > ul > li.menu-item-has-children > a .cds-nav-arrow {
+    margin-left: 1px !important;
+    margin-right: -2px !important;
+    opacity: 0.68;
+  }
+  /* Dropdown editorial com barra superior suave e itens bem espaçados */
+  .cds-nav-primary ul .sub-menu {
+    min-width: 230px !important;
+    padding: 8px !important;
+  }
+  .cds-nav-primary ul .sub-menu li a {
+    padding: 10px 14px !important;
+    font-size: 0.86rem !important;
+    font-weight: 600 !important;
+  }
+}
+
+/* Widget Editorial em Seções Compactas ou Tablet: quando usa magazine/grid/hero, ocupa largura total */
+@media (min-width: 600px) {
+  .cds-widgets-sections-grid > .widget:has(.cds-ed-sec:not(.cds-ed-style-compact_list)),
+  .cds-sidebar:not(.cds-widgets-sections) > .widget:has(.cds-ed-sec:not(.cds-ed-style-compact_list)) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ── 6. SLIDE DE NOTÍCIAS EM DESTAQUE PROFISSIONAL (Hero Portal v5.6.3) ── */
+.cds-banner-hero {
+  position: relative;
+  isolation: isolate;
+}
+.cds-banner-hero .cds-banner-slide > img {
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cds-banner-hero:hover .cds-banner-slide > img {
+  transform: scale(1.03);
+}
+.cds-banner-hero.cds-overlay-gradient .cds-banner-overlay {
+  background:
+    linear-gradient(90deg, rgba(5, 9, 26, 0.72) 0%, rgba(5, 9, 26, 0.28) 54%, rgba(5, 9, 26, 0.06) 100%),
+    linear-gradient(180deg, rgba(5, 9, 26, 0.22) 0%, rgba(5, 9, 26, 0.14) 34%, rgba(5, 9, 26, 0.76) 74%, rgba(4, 7, 22, 0.96) 100%) !important;
+}
+.cds-banner-topbar {
+  position: absolute;
+  top: 16px;
+  left: 20px;
+  right: 20px;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+}
+.cds-banner-kicker,
+.cds-banner-counter {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(6, 10, 28, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #f8fafc;
+  box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.55);
+}
+.cds-banner-kicker {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.cds-banner-kicker-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--cds-color-accent, #00e5ff);
+  box-shadow: 0 0 10px var(--cds-color-accent, #00e5ff);
+  animation: cdsBannerPulse 2.2s ease-in-out infinite;
+}
+@keyframes cdsBannerPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.8); }
+}
+.cds-banner-counter {
+  font-size: 0.74rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+.cds-banner-hero .cds-banner-content {
+  max-width: 700px;
+}
+.cds-banner-hero .cds-banner-cat {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+.cds-banner-hero .cds-banner-title {
+  font-size: clamp(1.32rem, 2.7vw, 2.42rem);
+  font-weight: 850;
+  line-height: 1.11;
+  letter-spacing: -0.028em;
+  margin: 10px 0 9px;
+  text-shadow: 0 4px 22px rgba(0, 0, 0, 0.52);
+}
+.cds-banner-hero .cds-banner-excerpt {
+  max-width: 60ch;
+  color: rgba(241, 245, 249, 0.88);
+  font-size: clamp(0.84rem, 1.1vw, 0.98rem);
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+.cds-banner-hero .cds-banner-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+.cds-banner-hero .cds-banner-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: rgba(226, 232, 240, 0.86);
+}
+.cds-banner-read-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.13);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #ffffff;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+.cds-banner-read-arrow {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+.cds-banner-slide:hover .cds-banner-read-cue {
+  background: var(--cds-color-primary, #3a5bff);
+  border-color: transparent;
+  box-shadow: 0 8px 20px -8px color-mix(in srgb, var(--cds-color-primary, #3a5bff) 85%, transparent);
+}
+.cds-banner-slide:hover .cds-banner-read-arrow {
+  transform: translateX(3px);
+}
+.cds-banner-hero .cds-banner-indicators {
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(6, 10, 28, 0.48);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  bottom: 18px;
+}
+.cds-banner-hero .cds-banner-indicators .cds-indicator.active {
+  background: var(--cds-color-accent, #00e5ff);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--cds-color-accent, #00e5ff) 70%, transparent);
+}
+.cds-banner-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  z-index: 7;
+  background: rgba(255, 255, 255, 0.14);
+  pointer-events: none;
+  overflow: hidden;
+}
+.cds-banner-progress-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, var(--cds-color-primary, #3a5bff), var(--cds-color-accent, #00e5ff));
+}
+.cds-banner-progress-fill.is-running {
+  animation-name: cdsBannerProgress;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+.cds-banner-hero.is-paused .cds-banner-progress-fill.is-running {
+  animation-play-state: paused;
+}
+@keyframes cdsBannerProgress {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+@media (max-width: 767px) {
+  .cds-banner-topbar {
+    top: 10px;
+    left: 12px;
+    right: 12px;
+  }
+  .cds-banner-kicker,
+  .cds-banner-counter {
+    padding: 4px 9px;
+    font-size: 0.64rem;
+  }
+  .cds-banner-hero .cds-banner-overlay {
+    padding: 52px 16px 46px !important;
+  }
+  .cds-banner-hero .cds-banner-title {
+    font-size: clamp(1.12rem, 5.2vw, 1.48rem);
+    margin: 8px 0 6px;
+  }
+  .cds-banner-hero .cds-banner-excerpt {
+    font-size: 0.8rem;
+    margin-bottom: 10px;
+  }
+  .cds-banner-read-cue {
+    padding: 4px 10px;
+    font-size: 0.7rem;
+  }
+  .cds-banner-hero .cds-banner-nav {
+    width: 34px;
+    height: 34px;
+  }
+  .cds-banner-hero .cds-banner-indicators {
+    bottom: 10px;
+    padding: 4px 8px;
+  }
+}
+@media (max-width: 480px) {
+  .cds-banner-hero .cds-banner-excerpt {
+    display: none;
+  }
+}
+
+/* ── 7. CORE WEB VITALS: ZERO-CLS MOBILE + CONTENT-VISIBILITY + FONT METRICS (v5.6.4) ── */
+/* Font fallback metric-matched para eliminar reflow/FOUT enquanto Outfit/Rubik baixam */
+body:not(.cds-skin-creator) {
+  font-family: var(--cds-font-body, 'Outfit', 'Outfit Fallback', system-ui, -apple-system, sans-serif);
+}
+body.cds-skin-creator {
+  font-family: 'DM Sans', 'Outfit Fallback', system-ui, -apple-system, sans-serif;
+}
+body.cds-skin-creator h1,
+body.cds-skin-creator h2,
+body.cds-skin-creator h3 {
+  font-family: 'Rubik', 'Rubik Fallback', system-ui, sans-serif;
+}
+
+/* Estabilidade de altura no Header e Topbar desde o primeiro byte (zero CLS no celular) */
+.cds-topbar {
+  min-height: 36px;
+  contain: layout style;
+}
+.cds-header {
+  min-height: var(--elv-header-height-desktop, 82px);
+}
+@media (max-width: 1200px) {
+  .cds-header,
+  .cds-header-inner {
+    min-height: var(--cds-mob-header-h, 64px);
+  }
+}
+
+/* Estabilidade do Hero Banner (evita salto de layout durante decodificação da capa) */
+.cds-banner-hero {
+  contain: layout paint;
+}
+@media (max-width: 767px) {
+  .cds-banner-hero,
+  .cds-banner-slide {
+    min-height: 280px;
+  }
+}
+
+/* Reserva de espaço anti-CLS para blocos Google AdSense */
+.cds-ad-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 110px;
+  margin: 20px auto;
+  overflow: hidden;
+  contain: layout style;
+}
+.cds-ad-slot.cds-ad-sidebar_top,
+.cds-ad-slot.cds-ad-sidebar_mid,
+.cds-ad-slot.cds-ad-sidebar_bottom {
+  min-height: 280px;
+}
+@media (max-width: 767px) {
+  .cds-ad-slot {
+    min-height: 280px;
+  }
+}
+
+/* TOC do post único sem salto vertical pós-renderização */
+.cds-toc-wrap.cds-toc-collapsible {
+  min-height: 52px;
+  contain: layout style;
+}
+
+/* Otimização de pintura fora da primeira dobra (reduz trabalho da main thread / INP) */
+.cds-footer,
+.cds-related-posts,
+.cds-comments-area,
+.cds-widgets-sections {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 420px;
+}

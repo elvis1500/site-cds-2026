@@ -1,0 +1,153 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 3,
+  "settings": {
+    "color": {
+      "palette": [
+        { "slug": "primary",        "color": "#3a5bff", "name": "Primária" },
+        { "slug": "primary-hover",  "color": "#5a7bff", "name": "Primária Hover" },
+        { "slug": "accent",         "color": "#00e5ff", "name": "Destaque Cyan" },
+        { "slug": "accent2",        "color": "#ff4ddb", "name": "Destaque Pink" },
+        { "slug": "bg",             "color": "#05082b", "name": "Fundo" },
+        { "slug": "bg-card",        "color": "#0a0e3a", "name": "Fundo Cards" },
+        { "slug": "bg-sidebar",     "color": "#080b32", "name": "Fundo Sidebar" },
+        { "slug": "text",           "color": "#e0e6ff", "name": "Texto" },
+        { "slug": "text-muted",     "color": "#8892b0", "name": "Texto Secundário" },
+        { "slug": "border",         "color": "#1a2060", "name": "Bordas" },
+        { "slug": "green",          "color": "#00e676", "name": "Verde" },
+        { "slug": "tag-bg",         "color": "rgba(58,91,255,0.18)", "name": "Tag Fundo" },
+        { "slug": "tag-text",       "color": "#a3b4ff", "name": "Tag Texto" },
+        { "slug": "white",          "color": "#ffffff", "name": "Branco" }
+      ],
+      "gradients": [
+        {
+          "slug": "gaming-hero",
+          "gradient": "linear-gradient(135deg, #05082b 0%, #0a0e3a 50%, rgba(58,91,255,.13) 100%)",
+          "name": "Gaming Hero"
+        },
+        {
+          "slug": "accent-glow",
+          "gradient": "linear-gradient(90deg, #3a5bff 0%, #00e5ff 100%)",
+          "name": "Accent Glow"
+        }
+      ],
+      "custom": true,
+      "customGradient": true,
+      "defaultPalette": false,
+      "defaultGradients": false,
+      "duotone": [],
+      "defaultDuotone": false
+    },
+    "typography": {
+      "fontFamilies": [
+        {
+          "fontFamily": "'Inter', 'Segoe UI', system-ui, sans-serif",
+          "slug": "inter",
+          "name": "Inter (Corpo)"
+        },
+        {
+          "fontFamily": "'Rajdhani', 'Inter', sans-serif",
+          "slug": "rajdhani",
+          "name": "Rajdhani (Títulos)"
+        },
+        {
+          "fontFamily": "'Outfit', 'Inter', sans-serif",
+          "slug": "outfit",
+          "name": "Outfit"
+        }
+      ],
+      "fontSizes": [
+        { "slug": "xs",     "size": "0.75rem",  "name": "Extra Pequeno" },
+        { "slug": "small",  "size": "0.82rem",  "name": "Pequeno" },
+        { "slug": "medium", "size": "1rem",     "name": "Médio" },
+        { "slug": "large",  "size": "1.25rem",  "name": "Grande" },
+        { "slug": "xl",     "size": "1.6rem",   "name": "Extra Grande" },
+        { "slug": "xxl",    "size": "2.1rem",   "name": "2XL" },
+        { "slug": "xxxl",   "size": "2.8rem",   "name": "3XL (Hero)" }
+      ],
+      "customFontSize": true,
+      "lineHeight": true,
+      "letterSpacing": true,
+      "textDecoration": true,
+      "textTransform": true
+    },
+    "spacing": {
+      "units": ["px", "em", "rem", "%", "vw", "vh"],
+      "spacingSizes": [
+        { "slug": "0", "size": "0",     "name": "Nenhum" },
+        { "slug": "1", "size": "4px",   "name": "4px" },
+        { "slug": "2", "size": "8px",   "name": "8px" },
+        { "slug": "3", "size": "12px",  "name": "12px" },
+        { "slug": "4", "size": "16px",  "name": "16px" },
+        { "slug": "5", "size": "24px",  "name": "24px" },
+        { "slug": "6", "size": "32px",  "name": "32px" },
+        { "slug": "7", "size": "48px",  "name": "48px" },
+        { "slug": "8", "size": "64px",  "name": "64px" },
+        { "slug": "9", "size": "96px",  "name": "96px" }
+      ],
+      "custom": true,
+      "customSpacingSize": true
+    },
+    "shadow": {
+      "presets": [
+        { "slug": "sm",   "shadow": "0 1px 3px rgba(0,0,0,.4)",                                   "name": "Suave" },
+        { "slug": "md",   "shadow": "0 4px 16px rgba(0,0,0,.5), 0 1px 4px rgba(0,0,0,.3)",       "name": "Média" },
+        { "slug": "lg",   "shadow": "0 8px 32px rgba(0,0,0,.6), 0 2px 8px rgba(0,0,0,.4)",       "name": "Grande" },
+        { "slug": "glow", "shadow": "0 0 20px rgba(58,91,255,.4), 0 4px 16px rgba(0,0,0,.5)",    "name": "Glow" },
+        { "slug": "card", "shadow": "0 2px 12px rgba(0,0,0,.45), 0 1px 3px rgba(58,91,255,.12)", "name": "Card" }
+      ],
+      "defaultPresets": false
+    },
+    "border": {
+      "color": true,
+      "radius": true,
+      "style": true,
+      "width": true
+    },
+    "layout": {
+      "contentSize": "860px",
+      "wideSize": "1240px"
+    },
+    "dimensions": {
+      "aspectRatio": true,
+      "minHeight": true
+    },
+    "blocks": {
+      "core/button": {
+        "border": { "radius": true },
+        "color": { "background": true, "text": true }
+      },
+      "core/image": { "shadow": true },
+      "core/group":  { "shadow": true }
+    }
+  },
+  "styles": {
+    "color": {
+      "background": "#05082b",
+      "text": "#e0e6ff"
+    },
+    "typography": {
+      "fontFamily": "var:preset|font-family|inter",
+      "fontSize": "1rem",
+      "lineHeight": "1.65"
+    },
+    "spacing": {
+      "blockGap": "var:preset|spacing|5"
+    },
+    "elements": {
+      "link": {
+        "color": { "text": "#00e5ff" },
+        ":hover": { "color": { "text": "#5a7bff" } }
+      },
+      "button": {
+        "color": { "background": "#3a5bff", "text": "#ffffff" },
+        "border": { "radius": "6px" },
+        ":hover": { "color": { "background": "#5a7bff" } }
+      },
+      "h1": { "typography": { "fontFamily": "var:preset|font-family|rajdhani", "fontWeight": "900", "lineHeight": "1.1" } },
+      "h2": { "typography": { "fontFamily": "var:preset|font-family|rajdhani", "fontWeight": "800", "lineHeight": "1.15" } },
+      "h3": { "typography": { "fontFamily": "var:preset|font-family|rajdhani", "fontWeight": "700", "lineHeight": "1.2" } },
+      "h4": { "typography": { "fontFamily": "var:preset|font-family|rajdhani", "fontWeight": "600" } }
+    }
+  }
+}

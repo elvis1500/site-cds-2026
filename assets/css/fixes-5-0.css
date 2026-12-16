@@ -1,0 +1,552 @@
+/* ==========================================================================
+   Cidade dos Sims 5.0 — camada final de correções
+   Carrega por último no bundle. Cada bloco corrige um defeito verificado em
+   render real (desktop 1440px e mobile 390px), não "achismo" de CSS.
+   ========================================================================== */
+
+/* 1. Sumário (TOC) cobria o início do artigo.
+   editorial.css v4.1 trocou o sticky por position:relative mas manteve
+   top:96px → a caixa descia 96px por cima dos primeiros parágrafos. */
+.cds-toc-wrap {
+  position: relative;
+  top: auto;
+}
+
+/* 2. Nome do site quebrava em duas linhas e vazava do header.
+   A largura fixa do logo (pensada para imagem) era aplicada ao texto. */
+.cds-logo:not(:has(img)) {
+  width: auto !important;
+  max-width: none !important;
+  flex: 0 0 auto;
+}
+.cds-logo-text {
+  white-space: nowrap;
+  line-height: 1.1;
+}
+
+/* 3. Formulário de busca unificado (404, widgets, resultados, overlay) — v5.5.1 */
+.cds-search-form {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  max-width: 480px;
+  margin-inline: auto;
+  padding: 4px;
+  border: 1.5px solid var(--cds-color-border);
+  border-radius: 14px;
+  background: var(--cds-color-bg-card);
+  box-shadow: 0 2px 10px -4px rgba(0, 0, 0, .18);
+  transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+}
+.cds-search-form:focus-within {
+  border-color: var(--cds-color-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--cds-color-accent) 22%, transparent);
+}
+.cds-search-form .search-field {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+  height: 40px;
+  padding: 0 12px 0 14px;
+  border: 0 !important;
+  border-radius: 10px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--cds-color-text);
+  font: inherit;
+  font-size: .95rem;
+  line-height: 1.2;
+  outline: none !important;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.cds-search-form .search-field::placeholder {
+  color: var(--cds-color-text-muted);
+  opacity: .9;
+}
+.cds-search-form .search-field::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+.cds-search-form .search-submit {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  min-width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0 !important;
+  border-radius: 10px !important;
+  background: var(--cds-color-primary);
+  color: #fff;
+  cursor: pointer;
+  box-shadow: none !important;
+  transition: background .18s ease, transform .15s ease;
+}
+.cds-search-form .search-submit:hover {
+  background: var(--cds-color-primary-hover);
+  transform: translateY(-1px);
+}
+.cds-search-form .search-submit:active { transform: scale(.96); }
+.cds-search-form .search-submit:focus-visible { outline: 2px solid #fff; outline-offset: -3px; }
+.cds-search-form .search-submit svg { flex: 0 0 auto; width: 18px; height: 18px; }
+.widget .cds-search-form { max-width: none; }
+.cds-archive-hero-search {
+  margin-top: 16px;
+  max-width: 480px;
+}
+.cds-archive-hero-search .cds-search-form {
+  margin-inline: 0;
+}
+
+/* 4. Widget de busca nativo (bloco do WP) alinhado ao sistema unificado */
+.widget .wp-block-search__inside-wrapper {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  border: 1.5px solid var(--cds-color-border) !important;
+  border-radius: 14px !important;
+  background: var(--cds-color-bg-card) !important;
+  padding: 4px !important;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.widget .wp-block-search__inside-wrapper:focus-within {
+  border-color: var(--cds-color-accent) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--cds-color-accent) 22%, transparent);
+}
+.widget .wp-block-search__input {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  height: 40px !important;
+  border: 0 !important;
+  border-radius: 10px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+  color: var(--cds-color-text) !important;
+  padding: 0 12px !important;
+  font-size: .94rem !important;
+}
+.widget .wp-block-search__button {
+  flex: 0 0 auto !important;
+  min-height: 40px !important;
+  padding: 0 16px !important;
+  border: 0 !important;
+  border-radius: 10px !important;
+  margin: 0 !important;
+  background: var(--cds-color-primary) !important;
+  color: #fff !important;
+  font-weight: 700 !important;
+  font-size: .86rem !important;
+  box-shadow: none !important;
+  cursor: pointer;
+}
+.widget .wp-block-search__button:hover {
+  background: var(--cds-color-primary-hover) !important;
+}
+
+/* 5. Cards abaixo da dobra: nunca ficam invisíveis para quem não anima. */
+@media (prefers-reduced-motion: reduce) {
+  .cds-card-hidden { opacity: 1 !important; transform: none !important; }
+}
+
+/* 6. Rodapé: com a coluna "Acompanhe as Lives" oculta (sem links), a grade
+   de 5 colunas deixava um buraco à direita. Grade se ajusta a 4 colunas. */
+@media (min-width: 1101px) {
+  .cds-footer-grid:not(:has(> :nth-child(5))) {
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+  }
+}
+
+/* 7. Artigo: o texto ficava centralizado (recuo de ~88px) enquanto sumário,
+   tags e box do autor alinhavam à esquerda — duas margens na mesma coluna.
+   Tudo passa a compartilhar a mesma borda esquerda. */
+@media (min-width: 1101px) {
+  /* Uma camada 4.x força margin:auto !important; só aqui o !important é necessário.
+     Sem sidebar (cds32-sidebar-none) a coluna centralizada continua valendo. */
+  body.single-post:not(.cds32-sidebar-none) .cds-single-content {
+    margin-left: 0 !important;
+  }
+}
+
+/* 8. Controles do Personalizador que existiam mas não faziam nada
+   (testados um a um em render real). Agora cada opção visível tem efeito. */
+
+/* 8a. Proporção das miniaturas — "Imagens e resumos dos cards". */
+body.cds38_card_image-wide    .cds-post-card .cds-post-card-thumb,
+body.cds38_card_image-wide    .cds-post-card .cds-post-card-thumb img { aspect-ratio: 16 / 9 !important; height: auto !important; }
+body.cds38_card_image-classic .cds-post-card .cds-post-card-thumb,
+body.cds38_card_image-classic .cds-post-card .cds-post-card-thumb img { aspect-ratio: 4 / 3 !important; height: auto !important; }
+body.cds38_card_image-square  .cds-post-card .cds-post-card-thumb,
+body.cds38_card_image-square  .cds-post-card .cds-post-card-thumb img { aspect-ratio: 1 / 1 !important; height: auto !important; }
+.cds-post-card .cds-post-card-thumb img { width: 100%; object-fit: cover; }
+
+/* 8b. Ritmo entre notícias — "Acabamento premium". */
+html body.cds39_density-compact:not(.cds32-posts-list) #cds-posts-grid,
+body.cds39_density-compact .cds-related .cds-posts-grid { gap: 14px !important; }
+html body.cds39_density-airy:not(.cds32-posts-list) #cds-posts-grid,
+body.cds39_density-airy    .cds-related .cds-posts-grid { gap: 36px !important; }
+
+/* 8c. Texto dos artigos (tamanho) e espaçamento dos parágrafos. */
+body.cds39_copy-compact .cds-single-content p,
+body.cds39_copy-compact .cds-single-content li { font-size: 16px !important; }
+body.cds39_copy-large   .cds-single-content p,
+body.cds39_copy-large   .cds-single-content li { font-size: 19px !important; line-height: 1.8 !important; }
+html body.cds38_paragraph_gap-tight.single .cds-single-content > p { margin-bottom: .85em !important; }
+html body.cds38_paragraph_gap-relaxed.single .cds-single-content > p { margin-bottom: 1.75em !important; }
+
+/* 9. Menu mobile aparecia BORRADO e sem clique.
+   O drawer (z 1002) mora dentro do header sticky (z 1000 = contexto de
+   empilhamento próprio), enquanto o backdrop com blur (z 1001) fica no body
+   e cobria o header inteiro — drawer incluso. O backdrop desce para baixo
+   do header: o fundo continua desfocado, o menu fica nítido e clicável. */
+.cds-nav-backdrop { z-index: 999 !important; }
+
+/* 10. Modo claro — o rodapé continua escuro (gradiente fixo), mas títulos,
+   links e a faixa do copyright herdavam as cores do modo claro: texto
+   escuro sobre fundo escuro e copyright branco sobre cinza-claro. */
+[data-theme="light"] .cds-footer {
+  --cds-color-text: #e6e9f2;
+  --cds-color-text-muted: #a3aabb;
+  --cds-color-border: rgba(255, 255, 255, .1);
+}
+[data-theme="light"] .cds-footer .cds-footer-col-title,
+[data-theme="light"] .cds-footer .cds-footer-brand :is(h2, h3, h4, .cds-footer-logo-text, a) { color: #f2f4f8 !important; }
+[data-theme="light"] .cds-footer .cds-footer-col a,
+[data-theme="light"] .cds-footer .cds-footer-tagline { color: #a3aabb !important; }
+[data-theme="light"] .cds-footer .cds-footer-col a:hover { color: #fff !important; }
+[data-theme="light"] .cds-footer .cds-footer-col li { border-color: rgba(255, 255, 255, .08) !important; }
+[data-theme="light"] .cds-footer-bottom {
+  background: #08080b !important;
+  color: #a3aabb !important;
+  border-top-color: rgba(255, 255, 255, .06) !important;
+}
+[data-theme="light"] .cds-footer-bottom :is(p, span, a, .cds-footer-copy) { color: #a3aabb !important; }
+
+/* 11. Modo claro no desktop: a regra do drawer mobile (fundo branco) não
+   tinha media query e pintava uma faixa branca atrás do menu horizontal. */
+@media (min-width: 1201px) {
+  [data-theme="light"] .cds-nav-primary {
+    background: transparent !important;
+    border: 0 !important;
+  }
+  [data-theme="light"] .cds-nav-primary > ul > li { border-bottom: 0 !important; }
+}
+
+/* 12. Breadcrumb e metadados sobre a capa do artigo: texto escuro/apagado
+   sobre foto clara ficava ilegível. Sombra leve garante contraste em
+   qualquer imagem, nos dois modos. */
+.cds34-featured-overlay .cds-article-hero-content :is(.cds-breadcrumb, .cds-breadcrumb a, .cds-breadcrumb span, .cds-single-meta, .cds-single-meta a, .cds-single-meta span, .cds-single-meta time) {
+  color: rgba(255, 255, 255, .9) !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .55);
+}
+
+/* 13. [MOVIDO para menu-5-1-4.css] Ponte invisível e delay do dropdown. */
+
+/* ==========================================================================
+   14+. Refinamento de layout 5.0.1
+   ========================================================================== */
+
+/* 14. Tags — um único sistema visual.
+   Antes: pílula no artigo, retângulo quadrado no card, ícone do artigo
+   colado no topo da linha (align-items:normal) e em branco puro. */
+.cds-article-tags {
+  align-items: center !important;
+  gap: 8px !important;
+}
+.cds-article-tags > svg {
+  flex: 0 0 auto;
+  width: 30px !important;
+  height: 30px !important;
+  padding: 7px;
+  border-radius: 999px;
+  color: var(--cds-color-accent);
+  background: color-mix(in srgb, var(--cds-color-accent) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--cds-color-accent) 25%, transparent);
+  font-size: 16px !important;
+}
+.cds-article-tags .cds-tag,
+.cds-post-card-tags .cds-tag {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 1px;
+  border-radius: 999px !important;
+  text-transform: none !important;
+  letter-spacing: .01em !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+  color: var(--cds-tag-text, var(--cds-color-accent)) !important;
+  background: var(--cds-tag-bg, color-mix(in srgb, var(--cds-color-primary) 14%, transparent)) !important;
+  border: 1px solid color-mix(in srgb, var(--cds-color-primary) 30%, transparent) !important;
+  transition: background .15s ease, border-color .15s ease, color .15s ease;
+}
+.cds-article-tags .cds-tag::before,
+.cds-post-card-tags .cds-tag::before {
+  content: "#";
+  opacity: .55;
+  font-weight: 500;
+  margin-right: 1px;
+}
+.cds-article-tags .cds-tag { font-size: 13px !important; padding: 7px 13px !important; }
+.cds-post-card-tags .cds-tag { font-size: 11.5px !important; padding: 5px 10px !important; }
+.cds-article-tags .cds-tag:hover,
+.cds-post-card-tags .cds-tag:hover {
+  color: #fff !important;
+  background: var(--cds-color-primary) !important;
+  border-color: var(--cds-color-primary) !important;
+}
+/* Tag acima do link "esticado" do card: continua clicável. */
+.cds-post-card-tags { position: relative; z-index: 2; }
+
+/* 15. Badges de categoria (banner e capa do artigo): ícone centralizado
+   opticamente e respiro correto entre ícone e texto. */
+.cds-banner-cat,
+.cds-hero-cat {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  line-height: 1 !important;
+}
+.cds-banner-cat svg,
+.cds-hero-cat svg { flex: 0 0 auto; transform: translateY(-.5px); }
+
+/* 16. Setas do banner encostavam no selo da categoria (mesma faixa
+   horizontal). No desktop viram um par discreto no canto inferior direito. */
+@media (min-width: 768px) {
+  .cds-banner-hero .cds-banner-nav {
+    top: auto !important;
+    bottom: 20px !important;
+    transform: none !important;
+    width: 42px !important;
+    height: 42px !important;
+  }
+  .cds-banner-hero .cds-banner-nav.prev { left: auto !important; right: 72px !important; }
+  .cds-banner-hero .cds-banner-nav.next { right: 22px !important; }
+  .cds-banner-hero .cds-banner-content { padding-right: 140px; }
+}
+
+/* 17. Widgets da sidebar — mesma linguagem dos títulos de seção. */
+.cds-sidebar .widget :is(.wp-block-heading, .wp-block-search__label),
+.cds-sidebar .widget-title {
+  display: block;
+  position: relative;
+  margin: 0 0 14px !important;
+  padding-bottom: 10px;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--cds-color-text) !important;
+  border-bottom: 1px solid var(--cds-color-border);
+}
+.cds-sidebar .widget :is(.wp-block-heading, .wp-block-search__label)::after,
+.cds-sidebar .widget-title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 28px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--cds-color-accent);
+}
+.cds-sidebar .widget ul {
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.cds-sidebar .widget li {
+  padding: 10px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--cds-color-border) 70%, transparent);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.cds-sidebar .widget li:last-child { border-bottom: 0; padding-bottom: 0; }
+.cds-sidebar .widget li a {
+  color: var(--cds-color-text) !important;
+  text-decoration: none;
+  transition: color .15s ease;
+}
+.cds-sidebar .widget li a:hover { color: var(--cds-color-accent) !important; }
+.cds-sidebar .widget .wp-block-latest-comments { padding: 0 !important; }
+.cds-sidebar .widget .wp-block-latest-comments__comment { margin: 0; padding: 10px 0; }
+
+/* 18. [MOVIDO para menu-5-1-4.css] Seta agora é injetada via JS (.cds-nav-arrow). */
+
+/* 19. Capa reserva (post sem imagem destacada). */
+.cds-placeholder-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 20. [MOVIDO para menu-5-1-4.css] Cores do dropdown. */
+
+/* 21. Prisma 3D (bipirâmide hexagonal em vidro fosco — v5.5.1). */
+.cds-prisma {
+  display: grid;
+  place-items: center;
+  margin-inline: auto;
+  max-width: 100%;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.cds-prisma canvas {
+  max-width: 100%;
+  height: auto !important;
+}
+.cds-404-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(260px, 72vw);
+  margin: 0 auto 4px;
+  isolation: isolate;
+}
+.cds-404-stage::before {
+  content: "";
+  position: absolute;
+  inset: 10%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(34, 212, 122, .22) 0%, rgba(16, 185, 129, .06) 52%, transparent 74%);
+  filter: blur(22px);
+  z-index: -1;
+  pointer-events: none;
+}
+[data-theme="light"] .cds-404-stage::before,
+body.cds-skin-light .cds-404-stage::before {
+  background: radial-gradient(circle, rgba(34, 212, 122, .16) 0%, rgba(16, 185, 129, .05) 54%, transparent 74%);
+}
+.cds-404-prisma { margin-bottom: -10px; }
+.cds-404-code {
+  background: linear-gradient(135deg, #4ade80 0%, var(--cds-color-primary, #3a5bff) 58%, var(--cds-color-accent, #00e5ff) 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+[data-theme="light"] .cds-404-code,
+body.cds-skin-light .cds-404-code {
+  background: linear-gradient(135deg, #0b7a42 0%, var(--cds-color-primary, #2563eb) 62%, #0369a1 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+/* 22. Imagem flutuante (substitui o cristal quando o dono do site sobe uma). */
+.cds-float-img {
+  width: var(--cds-float-size, 220px);
+  height: var(--cds-float-size, 220px);
+  margin-inline: auto;
+  display: grid;
+  place-items: center;
+  perspective: 900px;
+  animation: cds-float-bob 4.2s ease-in-out infinite;
+}
+.cds-float-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform-style: preserve-3d;
+  animation: cds-float-spin var(--cds-float-speed, 9s) linear infinite;
+  filter: drop-shadow(0 18px 28px color-mix(in srgb, var(--cds-color-accent) 28%, transparent));
+}
+@keyframes cds-float-bob { 0%, 100% { translate: 0 -6px; } 50% { translate: 0 8px; } }
+@keyframes cds-float-spin { from { transform: rotateY(0deg); } to { transform: rotateY(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .cds-float-img, .cds-float-img img { animation: none; }
+}
+
+
+/* 13. Índice do artigo — recolhido por padrão, sem scrollbar aparente.
+   Todas as regras permanecem estritamente limitadas ao componente TOC. */
+.cds-toc-wrap {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none;
+  overscroll-behavior: contain;
+}
+.cds-toc-wrap::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+.cds-toc-collapsible .cds-toc-title {
+  min-height: 36px;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: color .2s ease;
+}
+.cds-toc-collapsible .cds-toc-title:focus-visible {
+  outline: 2px solid var(--cds-toc-accent, var(--cds-color-primary));
+  outline-offset: 5px;
+}
+.cds-toc-title-label {
+  min-width: 0;
+  flex-wrap: wrap;
+}
+.cds-toc-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 9px;
+  border: 1px solid color-mix(in srgb, var(--cds-toc-accent, var(--cds-color-primary)) 28%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--cds-toc-accent, var(--cds-color-primary)) 10%, transparent);
+  color: var(--cds-toc-accent, var(--cds-color-accent));
+  font-size: .68rem;
+  font-weight: 750;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.cds-toc-item a {
+  border-radius: 9px;
+  transition: background .18s ease, color .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+.cds-toc-item a:hover {
+  transform: translateX(3px);
+}
+.cds-toc-item a.active {
+  box-shadow: inset 3px 0 0 var(--cds-toc-accent, var(--cds-color-accent));
+}
+.cds-toc-item a:focus-visible {
+  outline: 2px solid var(--cds-toc-accent, var(--cds-color-primary));
+  outline-offset: 2px;
+}
+.cds-single-content :is(h2, h3)[id] {
+  scroll-margin-top: 112px;
+}
+@media (max-width: 680px) {
+  .cds-toc-wrap {
+    max-height: none !important;
+    padding: 14px 16px;
+    overflow: visible;
+  }
+  .cds-toc-item a {
+    padding: 9px 8px;
+    font-size: .9rem;
+  }
+  .cds-toc-count {
+    padding: 4px 7px;
+    font-size: .64rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cds-toc-wrap,
+  .cds-toc-wrap *,
+  .cds-single-content :is(h2, h3)[id] {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}
+
+/* 5.6.0 — Home respeita integralmente a paleta/cor de fundo escolhida no Personalizador. */
+html:not([data-theme="light"]) body.home:not(.cds-skin-creator) {
+  background-color: var(--cds-color-bg, #05082b) !important;
+}
+body.home {
+  padding: 0 !important;
+}

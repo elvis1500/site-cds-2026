@@ -1,0 +1,56 @@
+/* Cidade dos Sims 3.7 — mobile-first refinements. Loaded AFTER 3.6. */
+:root{--cds37-mobile-pad:16px;--cds37-mobile-gap:18px;--cds37-mobile-title:1.06rem}
+html{scroll-padding-top:72px}
+body{overflow-x:clip}
+:where(img,video,svg,iframe){max-width:100%}
+:where(.cds-post-card,.cds-main,.cds-content-area,.cds-single-content,.cds-posts-grid){min-width:0}
+:where(a,button,input,select,textarea):focus-visible{outline:2px solid var(--cds-color-accent,#00e5ff);outline-offset:3px}
+@media(max-width:767px){
+  body.cds37-gutter-small{--cds37-mobile-pad:12px}
+  body.cds37-gutter-large{--cds37-mobile-pad:20px}
+  body.cds37-density-compact{--cds37-mobile-gap:12px}
+  body.cds37-density-relaxed{--cds37-mobile-gap:24px}
+  body.cds37-title-small{--cds37-mobile-title:.96rem}
+  body.cds37-title-large{--cds37-mobile-title:1.18rem}
+  :where(.cds-container,.cds-site-container,.cds-content-area,.cds-footer-inner){width:auto!important;max-width:none!important;margin-inline:var(--cds37-mobile-pad)!important}
+  .cds-header .cds-container{width:auto!important;max-width:none!important;margin-inline:var(--cds37-mobile-pad)!important}
+  .cds-header-inner{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;min-width:0;padding-block:8px!important}
+  .cds-header-brand,.cds-logo,.cds-logo-text{min-width:0;max-width:min(48vw,220px)}
+  .cds-header-brand img,.cds-logo img,.custom-logo{max-height:44px!important;width:auto!important;object-fit:contain}
+  .cds-header-end{display:flex!important;flex:0 0 auto;gap:4px!important;align-items:center}
+  .cds-header-end :where(.cds-header-socials,.cds-header-cta){display:none!important}
+  .cds-header-end button{display:inline-flex;align-items:center;justify-content:center;min-width:42px;min-height:44px;padding:8px;border-radius:10px}
+  .cds-header .cds-nav-primary:not(.is-open):not(.active):not(.open){overflow-x:visible}
+  .cds-menu-toggle{min-width:44px;min-height:44px}
+  .cds-content-area{display:block!important;gap:var(--cds37-mobile-gap)!important;margin-block:18px!important}
+  .cds-main{width:100%!important;max-width:100%!important;min-width:0!important}
+  :where(.cds-sidebar,.widget-area,aside.cds-sidebar){width:100%!important;max-width:100%!important;margin-block:22px!important}
+  .cds-section-head{margin-bottom:16px!important;gap:8px;align-items:center}
+  .cds-section-title{font-size:clamp(1.25rem,5.4vw,1.65rem)!important;letter-spacing:-.028em;line-height:1.2}
+  .cds-posts-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:var(--cds37-mobile-gap)!important;min-width:0}
+  body.cds37-cards-two .cds-posts-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+  .cds-posts-grid>*{min-width:0!important;grid-column:auto!important;max-width:100%!important}
+  .cds-post-card{margin:0!important;border-radius:12px;max-width:100%!important;overflow:hidden}
+  .cds-post-card-thumb,.cds-post-card-thumb img{max-width:100%;height:auto}
+  .cds-post-card-thumb img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+  :where(.cds-post-card-title,.cds-post-card h2,.cds-post-card h3){font-size:var(--cds37-mobile-title)!important;line-height:1.33!important;letter-spacing:-.018em!important;overflow-wrap:anywhere;text-wrap:pretty}
+  body.cds37-cards-two :where(.cds-post-card-title,.cds-post-card h2,.cds-post-card h3){font-size:.92rem!important;line-height:1.3!important}
+  body.cds37-cards-two .cds-post-card-excerpt{display:none!important}
+  .cds-post-card :where(.cds-post-card-meta,.cds-post-card-date){font-size:.77rem;line-height:1.4}
+  .cds-banner-hero,.cds-hero{max-width:100%;overflow:hidden;border-radius:12px;margin-block:12px 24px}
+  .cds-banner-title,.cds-hero-title{font-size:clamp(1.35rem,6vw,2rem)!important;line-height:1.18!important;letter-spacing:-.025em}
+  .cds-banner-content,.cds-hero-overlay{padding:18px!important}
+  .cds-banner-excerpt{display:none!important}
+  .cds-single-title{font-size:clamp(1.75rem,7.4vw,2.55rem)!important;line-height:1.12!important;letter-spacing:-.035em!important;text-wrap:pretty;overflow-wrap:anywhere}
+  .cds-single-content,.entry-content,.cds-post-content{font-size:16px!important;line-height:1.72!important;overflow-wrap:anywhere}
+  :where(.cds-single-content,.entry-content,.cds-post-content)>p{margin-block:0 1.25em!important}
+  :where(.cds-single-content,.entry-content,.cds-post-content)>:where(h2,h3){line-height:1.22!important;letter-spacing:-.018em;margin-block:1.5em .55em!important}
+  :where(.cds-single-content,.entry-content,.cds-post-content) :where(figure,img,video,iframe){max-width:100%!important}
+  :where(.cds-single-content,.entry-content,.cds-post-content) figure{margin-inline:0}
+  :where(.cds-single-content,.entry-content,.cds-post-content) table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  :where(.cds-single-content,.entry-content,.cds-post-content)>p:first-of-type::first-letter{float:none!important;font:inherit!important;color:inherit!important;margin:0!important;padding:0!important}
+  .cds-footer-inner{gap:22px!important}
+  .cds-load-more-btn{min-height:44px;max-width:100%}
+}
+@media(max-width:380px){.cds-header-end{gap:0!important}.cds-header-end button{min-width:40px}.cds-single-title{font-size:1.68rem!important}}
+@media(prefers-reduced-motion:reduce){.cds-post-card,.cds-banner-track{scroll-behavior:auto!important;animation:none!important;transition:none!important}}

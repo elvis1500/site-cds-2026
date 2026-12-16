@@ -1,0 +1,160 @@
+/* Cidade dos Sims 4.7.9 — correção estrutural mobile/Chrome.
+   Remove gutter duplicado, overflow horizontal e larguras baseadas no viewport
+   que podiam estourar a home em navegadores mobile. */
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: hidden;
+}
+
+@supports (overflow: clip) {
+  html,
+  body,
+  .cds-site-wrapper {
+    overflow-x: clip;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --cds479-mobile-edge: var(--cds37-mobile-pad, 16px);
+  }
+
+  body {
+    margin: 0;
+  }
+
+  .cds-site-wrapper {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  /* Um único gutter: padding no container. As versões antigas somavam margem + padding. */
+  .cds-container,
+  .cds-header .cds-container,
+  #content.cds-container {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-left: max(var(--cds479-mobile-edge), env(safe-area-inset-left)) !important;
+    padding-right: max(var(--cds479-mobile-edge), env(safe-area-inset-right)) !important;
+  }
+
+  .cds-content-area,
+  .cds-main,
+  .cds-posts-grid,
+  .cds-section-head,
+  .cds-sidebar,
+  .widget-area,
+  .cds-single,
+  .cds-single-content,
+  .entry-content,
+  .cds-post-content {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  .cds-content-area {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  .cds-posts-grid > *,
+  .cds-post-card,
+  .cds-post-card-thumb,
+  .cds-post-card-body {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  /* Banner sempre respeita a largura útil real do container. */
+  #cds-banner-hero,
+  .cds-banner-hero,
+  .cds-hero {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  /* Slider Reserva: usa percentual do viewport interno, não 86vw. */
+  .cds-reserva,
+  .cds-reserva__viewport {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .cds-reserva {
+    overflow: hidden;
+  }
+
+  .cds-reserva__viewport {
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .cds-reserva--mode-grid .cds-reserva__viewport {
+    overflow: visible !important;
+  }
+
+  .cds-reserva__products {
+    min-width: 0 !important;
+    max-width: none !important;
+  }
+
+  /* v5.4.9: respeita a escolha de 1 ou 2 colunas no celular feita no Personalizador */
+  .cds-reserva--mob-1 .cds-reserva-card {
+    flex-basis: min(80%, 310px);
+    max-width: min(80%, 310px);
+  }
+  .cds-reserva--mob-2 .cds-reserva-card {
+    flex-basis: calc((100% - var(--cds-reserva-gap-mobile, 12px)) / 2);
+    max-width: calc((100% - var(--cds-reserva-gap-mobile, 12px)) / 2);
+  }
+
+  /* Gutenberg/embeds não podem empurrar a página para o lado. */
+  .alignwide,
+  .alignfull,
+  .wp-block-image,
+  .wp-block-embed,
+  .wp-block-video,
+  .wp-block-table,
+  figure,
+  iframe,
+  video,
+  img {
+    max-width: 100% !important;
+  }
+
+  .alignwide,
+  .alignfull {
+    width: auto !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  .cds-single-content pre,
+  .cds-single-content table,
+  .entry-content pre,
+  .entry-content table {
+    max-width: 100% !important;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+@media (max-width: 430px) {
+  .cds-reserva--mob-1 .cds-reserva-card {
+    flex-basis: 84%;
+    max-width: 84%;
+  }
+}

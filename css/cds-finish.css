@@ -1,0 +1,75 @@
+/* Cidade dos Sims — acabamento editorial 3.1. Configuravel pelo Customizer.
+   Feito para complementar o CSS original sem substituir widgets ou estrutura. */
+:root {
+  --cds-finish-radius: 14px;
+  --cds-finish-card-gap: 22px;
+  --cds-finish-border: 1px solid color-mix(in srgb, var(--cds-color-border, #263273) 72%, transparent);
+  --cds-finish-hover: translateY(-3px);
+  --cds-finish-transition: 220ms cubic-bezier(.2,.7,.2,1);
+}
+/* Layout foundations */
+body { overflow-wrap: break-word; }
+.cds-container { width: min(100% - 2 * clamp(16px,3vw,32px),var(--cds-content-max,1320px)); margin-inline:auto; }
+.cds-content-area { min-width:0; }
+.cds-main,.cds-sidebar { min-width:0; }
+.cds-single-content :is(img,video,iframe,embed) { max-width:100%; }
+.cds-single-content :is(h2,h3,h4) { line-height:1.25; text-wrap:balance; scroll-margin-top:100px; }
+.cds-single-content p { max-width:78ch; }
+.cds-single-content :is(blockquote,pre,table) { max-width:100%; }
+.cds-single-content pre { overflow-x:auto; }
+.cds-single-content table { display:block; overflow-x:auto; }
+/* Preserve the custom accent bullets defined in editorial.css. */
+.cds-single-content ul { list-style:none; padding-inline-start:0; }
+.cds-single-content ol { padding-inline-start:1.5em; list-style:decimal; }
+.cds-single-content li > ul { margin-inline-start:0; padding-inline-start:1em; }
+/* More restrained cards, with deliberate, tactile detail */
+:is(.cds-post-card,.cds-card,.cds-widget,.widget,.cds-page-article) { border-radius:var(--cds-finish-radius); }
+:is(.cds-post-card,.cds-card) { transition:transform var(--cds-finish-transition),box-shadow var(--cds-finish-transition),border-color var(--cds-finish-transition); }
+@media(hover:hover) and (prefers-reduced-motion:no-preference) {
+  :is(.cds-post-card,.cds-card):hover { transform:var(--cds-finish-hover); }
+}
+:is(.cds-post-card,.cds-card) img { max-width:100%; }
+:is(.cds-post-card,.cds-card) :is(h2,h3) { text-wrap:balance; }
+/* Top navigation and footer */
+.cds-header { isolation:isolate; }
+.cds-header-inner { min-width:0; }
+.cds-logo img,.cds-footer-logo img { width:auto; object-fit:contain; }
+.cds-nav-primary a { text-underline-offset:4px; }
+.cds-footer { overflow:clip; }
+.cds-footer-grid { align-items:start; }
+.cds-footer a:focus-visible,.cds-header a:focus-visible,:is(button,input,textarea,select,a):focus-visible { outline:2px solid var(--cds-color-accent,#00e5ff);outline-offset:3px; }
+/* Images and content flow */
+.cds-page-hero { overflow:hidden; }
+.cds-page-title { max-width:22ch; text-wrap:balance; }
+.cds-single-content img { border-radius:min(var(--cds-finish-radius),14px); }
+/* Elementor: editorial CSS should not override its inner widgets */
+.cds-elementor-canvas .elementor, .cds-elementor-wide .elementor { width:100%; min-width:0; }
+.cds-elementor-canvas .elementor-section-wrap,.cds-elementor-wide .e-con { max-width:100%; }
+/* Device tuning */
+@media(max-width:1024px) {
+  .cds-footer-grid { gap:26px; }
+  .cds-content-area { gap:24px; }
+}
+@media(max-width:767px) {
+  .cds-container { width:calc(100% - 32px); }
+  .cds-page-title { font-size:clamp(28px,7vw,44px); }
+  .cds-footer-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px 18px; }
+  .cds-single-content { overflow-wrap:anywhere; }
+  .cds-topbar-ticker { min-width:0; }
+}
+@media(max-width:440px) {
+  .cds-footer-grid { grid-template-columns:minmax(0,1fr); }
+  .cds-header-inner { gap:8px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto; }
+  :is(.cds-post-card,.cds-card) { transition:none; }
+}
+/* Optional visual styles selected in Customizer */
+body.cds-finish-clean :is(.cds-post-card,.cds-card) { box-shadow:none; }
+body.cds-finish-clean :is(.cds-post-card,.cds-card):hover { box-shadow:0 8px 22px rgba(0,0,0,.12); }
+body.cds-finish-elevated :is(.cds-post-card,.cds-card) { box-shadow:0 6px 26px rgba(0,0,0,.16); }
+body.cds-finish-elevated :is(.cds-post-card,.cds-card):hover { box-shadow:0 16px 38px rgba(0,0,0,.25); }
+body.cds-finish-compact .cds-content-area { gap:clamp(16px,2vw,24px); }
+body.cds-finish-comfortable .cds-content-area { gap:clamp(24px,3vw,44px); }
+body.cds-finish-no-hover :is(.cds-post-card,.cds-card):hover { transform:none; }

@@ -1,0 +1,265 @@
+/* Cidade dos Sims 5.1 — camada visual configurável do header.
+ * Não altera o DOM, os breakpoints funcionais, os estados do drawer ou o JS do menu.
+ */
+:root {
+  --elv-header-bg-color: var(--cds-color-bg, #05082b);
+  --elv-header-gradient-color: var(--cds-color-primary, #3a5bff);
+  --elv-header-border-color: var(--cds-color-border, #1a2060);
+  --elv-header-menu-text: var(--cds-color-text, #e0e6ff);
+  --elv-header-menu-active: var(--cds-color-accent, #00e5ff);
+  --elv-header-menu-hover: var(--cds-color-accent, #00e5ff);
+  --elv-header-dropdown-bg: var(--cds-color-bg-card, #0a0e3a);
+  --elv-header-dropdown-border: var(--cds-color-border, #1a2060);
+  --elv-header-mobile-bg: var(--cds-color-bg-card, #0a0e3a);
+  --elv-header-action-bg: var(--cds-color-tag-bg, #0f1650);
+  --elv-header-action-color: var(--cds-color-text, #e0e6ff);
+  --elv-header-action-border: var(--cds-color-border, #1a2060);
+  --elv-header-opacity: 88%;
+  --elv-header-blur: 18px;
+  --elv-header-border-width: 1px;
+  --elv-header-height-desktop: 82px;
+  --elv-header-height-mobile: 64px;
+  --elv-header-logo-height: 48px;
+  --elv-header-logo-mobile: 40px;
+  --elv-header-menu-size: 13px;
+  --elv-header-menu-weight: 600;
+  --elv-header-menu-padding: 10px;
+  --elv-header-menu-radius: 12px;
+  --elv-header-menu-gap: 4px;
+  --elv-header-dropdown-radius: 14px;
+  --elv-header-dropdown-blur: 16px;
+  --elv-header-mobile-width: 340px;
+  --elv-header-mobile-blur: 16px;
+  --elv-header-action-radius: 12px;
+  --cds-header-height: var(--elv-header-height-desktop);
+}
+
+/* Estrutura dimensional: altura configurável sem mexer no fluxo do header. */
+.cds-header {
+  height: auto !important;
+  min-height: var(--elv-header-height-desktop) !important;
+  background-color: var(--elv-header-bg-color) !important;
+  border-bottom: var(--elv-header-border-width) solid var(--elv-header-border-color) !important;
+  transition: background-color .22s ease, border-color .22s ease, box-shadow .22s ease;
+}
+.cds-header-inner {
+  min-height: var(--elv-header-height-desktop) !important;
+  height: auto !important;
+}
+body.elv-header-width-full .cds-header > .cds-container {
+  max-width: none !important;
+  padding-inline: clamp(16px, 2.8vw, 44px) !important;
+}
+body.elv-header-static .cds-header {
+  position: relative !important;
+  top: auto !important;
+}
+body.elv-header-shadow .cds-header {
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .20);
+}
+body.elv-header-shadow-off .cds-header {
+  box-shadow: none !important;
+}
+
+/* Quatro acabamentos de fundo. O glass usa blur somente no desktop: isso
+   preserva o containing block do drawer fixo em tablet e celular. */
+body.elv-header-style-glass .cds-header {
+  background: color-mix(in srgb, var(--elv-header-bg-color) var(--elv-header-opacity), transparent) !important;
+  -webkit-backdrop-filter: blur(var(--elv-header-blur)) saturate(155%);
+  backdrop-filter: blur(var(--elv-header-blur)) saturate(155%);
+}
+body.elv-header-style-solid .cds-header {
+  background: var(--elv-header-bg-color) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+body.elv-header-style-gradient .cds-header {
+  background: linear-gradient(112deg,
+    color-mix(in srgb, var(--elv-header-bg-color) var(--elv-header-opacity), transparent),
+    color-mix(in srgb, var(--elv-header-gradient-color) 28%, var(--elv-header-bg-color))) !important;
+  -webkit-backdrop-filter: blur(var(--elv-header-blur)) saturate(145%);
+  backdrop-filter: blur(var(--elv-header-blur)) saturate(145%);
+}
+body.elv-header-style-transparent .cds-header {
+  background: transparent !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* Marca: a imagem continua sendo a Logo do Site nativa do WordPress.
+   A largura permanece sob os controles responsivos já existentes do tema. */
+.cds-header .cds-logo img,
+.cds-header .cds-logo .custom-logo-link img {
+  display: block;
+  width: auto !important;
+  max-height: var(--elv-header-logo-height) !important;
+  object-fit: contain;
+}
+.cds-header .cds-logo-text {
+  color: var(--elv-header-menu-text) !important;
+  text-decoration: none;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, .18);
+}
+
+/* Menu desktop: apenas tipografia, espaçamento e acabamento dos links. */
+@media (min-width: 1201px) {
+  .cds-nav-primary > ul,
+  .cds-nav-primary > div > ul {
+    justify-content: flex-start;
+    column-gap: var(--elv-header-menu-gap) !important;
+  }
+  body.cds32-nav-center .cds-nav-primary > ul,
+  body.cds32-nav-center .cds-nav-primary > div > ul { justify-content: center !important; }
+  body.cds32-nav-right .cds-nav-primary > ul,
+  body.cds32-nav-right .cds-nav-primary > div > ul { justify-content: flex-end !important; }
+  .cds-nav-primary > ul > li > a,
+  .cds-nav-primary > div > ul > li > a {
+    color: var(--elv-header-menu-text) !important;
+    font-size: var(--elv-header-menu-size) !important;
+    font-weight: var(--elv-header-menu-weight) !important;
+    text-transform: uppercase;
+    padding-inline: var(--elv-header-menu-padding) !important;
+    border-radius: var(--elv-header-menu-radius) !important;
+    transition: color .2s ease, background-color .2s ease, box-shadow .2s ease, transform .2s ease !important;
+  }
+  body.elv-header-menu-transform-none .cds-nav-primary > ul > li > a,
+  body.elv-header-menu-transform-none .cds-nav-primary > div > ul > li > a { text-transform: none !important; }
+  body.elv-header-menu-transform-capitalize .cds-nav-primary > ul > li > a,
+  body.elv-header-menu-transform-capitalize .cds-nav-primary > div > ul > li > a { text-transform: capitalize !important; }
+  body.cds38_nav_style-glass .cds-nav-primary > ul > li > a,
+  body.cds38_nav_style-glass .cds-nav-primary > div > ul > li > a {
+    background: color-mix(in srgb, var(--elv-header-menu-hover) 5%, transparent) !important;
+    border: 1px solid color-mix(in srgb, var(--elv-header-menu-hover) 12%, transparent) !important;
+  }
+  body.cds38_nav_style-pills .cds-nav-primary > ul > li > a,
+  body.cds38_nav_style-pills .cds-nav-primary > div > ul > li > a {
+    background: transparent !important;
+    border: 1px solid transparent !important;
+  }
+  body.cds38_nav_style-underline .cds-nav-primary > ul > li > a,
+  body.cds38_nav_style-underline .cds-nav-primary > div > ul > li > a {
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 2px !important;
+  }
+  body.cds38_nav_style-simple .cds-nav-primary > ul > li > a,
+  body.cds38_nav_style-simple .cds-nav-primary > div > ul > li > a {
+    background: transparent !important;
+    border: 1px solid transparent !important;
+    border-radius: 4px !important;
+  }
+  .cds-nav-primary > ul > li.current-menu-item > a,
+  .cds-nav-primary > ul > li.current-menu-ancestor > a,
+  .cds-nav-primary > div > ul > li.current-menu-item > a,
+  .cds-nav-primary > div > ul > li.current-menu-ancestor > a {
+    color: var(--elv-header-menu-active) !important;
+  }
+  body.elv-header-hover-glow .cds-nav-primary > ul > li > a::after,
+  body.elv-header-hover-glow .cds-nav-primary > div > ul > li > a::after { opacity: 0 !important; }
+  body.elv-header-hover-glow .cds-nav-primary > ul > li > a:hover,
+  body.elv-header-hover-glow .cds-nav-primary > div > ul > li > a:hover,
+  body.elv-header-hover-glow .cds-nav-primary > ul > li.current-menu-item > a,
+  body.elv-header-hover-glow .cds-nav-primary > div > ul > li.current-menu-item > a {
+    background: color-mix(in srgb, var(--elv-header-menu-hover) 14%, transparent) !important;
+    box-shadow: 0 0 20px color-mix(in srgb, var(--elv-header-menu-hover) 18%, transparent);
+  }
+  body.elv-header-hover-lift .cds-nav-primary > ul > li > a:hover,
+  body.elv-header-hover-lift .cds-nav-primary > div > ul > li > a:hover { transform: translateY(-2px); }
+  body.elv-header-hover-none .cds-nav-primary > ul > li > a::after,
+  body.elv-header-hover-none .cds-nav-primary > div > ul > li > a::after { display: none !important; }
+
+  .cds-nav-primary ul .sub-menu {
+    background: color-mix(in srgb, var(--elv-header-dropdown-bg) 96%, transparent) !important;
+    border: 1px solid var(--elv-header-dropdown-border) !important;
+    border-top: 2px solid var(--elv-header-menu-active) !important;
+    border-radius: var(--elv-header-dropdown-radius) !important;
+    -webkit-backdrop-filter: blur(var(--elv-header-dropdown-blur));
+    backdrop-filter: blur(var(--elv-header-dropdown-blur));
+    box-shadow: 0 18px 44px rgba(0, 0, 0, .34) !important;
+  }
+  .cds-nav-primary ul .sub-menu li a {
+    color: var(--elv-header-menu-text) !important;
+    border-radius: max(6px, calc(var(--elv-header-dropdown-radius) - 6px)) !important;
+  }
+  .cds-nav-primary ul .sub-menu li a:hover {
+    color: var(--elv-header-menu-active) !important;
+    background: color-mix(in srgb, var(--elv-header-menu-hover) 13%, transparent) !important;
+  }
+}
+
+/* Botões do cabeçalho: busca, modo de cor e hambúrguer. */
+.cds-header-search button,
+.cds-theme-toggle,
+.cds-menu-toggle {
+  color: var(--elv-header-action-color) !important;
+  background: color-mix(in srgb, var(--elv-header-action-bg) 76%, transparent) !important;
+  border: 1px solid var(--elv-header-action-border) !important;
+  border-radius: var(--elv-header-action-radius) !important;
+  transition: color .18s ease, background-color .18s ease, border-color .18s ease, transform .18s ease !important;
+}
+.cds-header-search button:hover,
+.cds-theme-toggle:hover,
+.cds-menu-toggle:hover {
+  color: var(--elv-header-menu-active) !important;
+  background: color-mix(in srgb, var(--elv-header-menu-hover) 14%, var(--elv-header-action-bg)) !important;
+  border-color: var(--elv-header-menu-hover) !important;
+}
+.cds-header-socials a {
+  color: var(--elv-header-action-color) !important;
+  background: color-mix(in srgb, var(--elv-header-action-bg) 76%, transparent) !important;
+  border: 1px solid color-mix(in srgb, var(--elv-header-action-border) 75%, transparent);
+}
+
+/* Tablet e mobile: mantém o drawer fixo original e não aplica backdrop-filter
+   no elemento pai .cds-header, evitando o bug de posicionamento do painel. */
+@media (max-width: 1200px) {
+  :root { --cds-header-height: var(--elv-header-height-mobile); }
+  .cds-header {
+    min-height: var(--elv-header-height-mobile) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  .cds-header-inner { min-height: var(--elv-header-height-mobile) !important; }
+  .cds-header .cds-logo img,
+  .cds-header .cds-logo .custom-logo-link img { max-height: var(--elv-header-logo-mobile) !important; }
+  .cds-nav-primary {
+    width: min(var(--elv-header-mobile-width), 88vw) !important;
+    background: color-mix(in srgb, var(--elv-header-mobile-bg) 97%, transparent) !important;
+    border-right: 1px solid var(--elv-header-dropdown-border) !important;
+    -webkit-backdrop-filter: blur(var(--elv-header-mobile-blur));
+    backdrop-filter: blur(var(--elv-header-mobile-blur));
+    box-shadow: 12px 0 38px rgba(0, 0, 0, .32) !important;
+  }
+  .cds-nav-primary > ul > li { border-bottom-color: color-mix(in srgb, var(--elv-header-dropdown-border) 70%, transparent) !important; }
+  .cds-nav-primary > ul > li > a {
+    color: var(--elv-header-menu-text) !important;
+    font-size: max(14px, var(--elv-header-menu-size)) !important;
+    font-weight: var(--elv-header-menu-weight) !important;
+  }
+  body.elv-header-menu-transform-none .cds-nav-primary > ul > li > a { text-transform: none !important; }
+  body.elv-header-menu-transform-capitalize .cds-nav-primary > ul > li > a { text-transform: capitalize !important; }
+  .cds-nav-primary > ul > li.current-menu-item > a,
+  .cds-nav-primary > ul > li.current-menu-ancestor > a { color: var(--elv-header-menu-active) !important; }
+  .cds-nav-primary .sub-menu {
+    background: color-mix(in srgb, var(--elv-header-dropdown-bg) 76%, transparent) !important;
+    border-top-color: var(--elv-header-dropdown-border) !important;
+  }
+  .cds-nav-primary .sub-menu li a:hover {
+    color: var(--elv-header-menu-active) !important;
+    background: color-mix(in srgb, var(--elv-header-menu-hover) 12%, transparent) !important;
+  }
+  body.elv-header-style-solid .cds-header { background: var(--elv-header-bg-color) !important; }
+  body.elv-header-style-transparent .cds-header { background: transparent !important; }
+  body.elv-header-style-gradient .cds-header {
+    background: linear-gradient(112deg, var(--elv-header-bg-color), color-mix(in srgb, var(--elv-header-gradient-color) 22%, var(--elv-header-bg-color))) !important;
+  }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .cds-header,
+  .cds-nav-primary > ul > li > a,
+  .cds-header-search button,
+  .cds-theme-toggle,
+  .cds-menu-toggle { transition: none !important; }
+}
